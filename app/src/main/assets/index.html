@@ -8,70 +8,318 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#f3f7f5;color:#17251f;
- font-family:Arial,sans-serif;transition:.2s
+ margin:0;
+ background:#f3f7f5;
+ color:#17251f;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ transition:.3s;
 }
+
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ background-size:cover;
+ background-position:center;
+ opacity:0;
+}
+
+body.green::before{
+ background-image:url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200");
+ opacity:.13;
+}
+body.anime::before{
+ background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200");
+ opacity:.25;
+}
+body.football::before{
+ background-image:url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200");
+ opacity:.25;
+}
+body.aesthetic::before{
+ background-image:url("https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1200");
+ opacity:.25;
+}
+body.dark::before{
+ background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200");
+ opacity:.2;
+}
+
+/* HEADER */
+
 header{
  background:linear-gradient(135deg,#176b52,#24966e);
- color:white;padding:25px 20px 40px;
- border-radius:0 0 25px 25px
+ color:white;
+ padding:22px 20px 40px;
+ border-radius:0 0 25px 25px;
+ position:relative;
 }
-header h1{margin:8px 0;font-size:25px}
-header p{font-size:13px;margin:0}
-main{max-width:550px;margin:-20px auto 25px;padding:0 15px}
+
+.header-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+header h1{
+ margin:10px 0 8px;
+ font-size:25px;
+}
+
+header p{
+ font-size:13px;
+ margin:0;
+}
+
+.settings-icon{
+ width:43px;
+ height:43px;
+ border-radius:13px;
+ background:#ffffff25;
+ border:1px solid #ffffff55;
+ color:white;
+ font-size:23px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ margin:0;
+}
+
+main{
+ max-width:550px;
+ margin:-20px auto 25px;
+ padding:0 15px;
+}
+
 .card{
- background:white;border-radius:17px;padding:18px;
- margin-bottom:14px;box-shadow:0 4px 15px #0000000c
+ background:#ffffffed;
+ border-radius:17px;
+ padding:18px;
+ margin-bottom:14px;
+ box-shadow:0 4px 15px #0000000c;
+ backdrop-filter:blur(5px);
 }
-.label{font-size:12px;color:#718078}
-.amount{font-size:29px;font-weight:bold;color:#176b52;margin:10px 0}
-.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.track{height:11px;background:#e7eee9;border-radius:20px;margin:15px 0;overflow:hidden}
-.fill{height:100%;background:#27a875;width:0;transition:.3s}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#f1f8f4;padding:13px;border-radius:12px}
-.stat b{display:block;font-size:17px;margin-top:7px}
-h2{font-size:17px;margin:0 0 13px}
+
+.label{
+ font-size:12px;
+ color:#718078;
+}
+
+.amount{
+ font-size:29px;
+ font-weight:bold;
+ color:#176b52;
+ margin:10px 0;
+}
+
+.row{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ align-items:center;
+}
+
+.track{
+ height:11px;
+ background:#e7eee9;
+ border-radius:20px;
+ margin:15px 0;
+ overflow:hidden;
+}
+
+.fill{
+ height:100%;
+ background:#27a875;
+ width:0;
+ transition:.3s;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.stat{
+ background:#f1f8f4;
+ padding:13px;
+ border-radius:12px;
+}
+
+.stat b{
+ display:block;
+ font-size:17px;
+ margin-top:7px;
+}
+
+h2{
+ font-size:17px;
+ margin:0 0 13px;
+}
+
 input,select{
- width:100%;padding:13px;border:1px solid #dce7df;
- border-radius:10px;font-size:14px;background:white;color:#17251f;
- margin:7px 0 12px
+ width:100%;
+ padding:13px;
+ border:1px solid #dce7df;
+ border-radius:10px;
+ font-size:14px;
+ background:white;
+ color:#17251f;
+ margin:7px 0 12px;
 }
+
 button{
- width:100%;padding:13px;border:0;border-radius:11px;
- font-weight:bold;font-size:14px;margin-top:7px;cursor:pointer
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:11px;
+ font-weight:bold;
+ font-size:14px;
+ margin-top:7px;
+ cursor:pointer;
 }
+
 .primary{background:#176b52;color:white}
 .secondary{background:#e8f5ef;color:#176b52}
 .premium{background:#f3e7ba;color:#735411}
 .danger{background:#fff0ef;color:#b23b34}
-.note{font-size:12px;color:#718078;line-height:1.5}
-.history{border-bottom:1px solid #edf1ed;padding:11px 0;font-size:13px}
+
+.note{
+ font-size:12px;
+ color:#718078;
+ line-height:1.5;
+}
+
+.history{
+ border-bottom:1px solid #edf1ed;
+ padding:11px 0;
+ font-size:13px;
+}
+
 .history:last-child{border:0}
-.tag{font-size:11px;background:#e8f5ef;color:#176b52;padding:5px 8px;border-radius:20px}
-#confetti{
- position:fixed;inset:0;pointer-events:none;z-index:99;
- overflow:hidden
+
+.tag{
+ font-size:11px;
+ background:#e8f5ef;
+ color:#176b52;
+ padding:5px 8px;
+ border-radius:20px;
 }
-.piece{
- position:absolute;top:-15px;width:9px;height:13px;
- animation:fall 1.7s linear forwards
+
+/* PENGATURAN POPUP */
+
+.settings-modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:500;
+ background:#0008;
+ padding:15px;
+ align-items:center;
+ justify-content:center;
 }
-@keyframes fall{
- to{transform:translateY(105vh) rotate(700deg);opacity:0}
+
+.settings-modal.show{
+ display:flex;
 }
-body.dark{background:#101a16;color:#edf7f0}
-body.dark .card{background:#1d2b24;color:#edf7f0}
-body.dark input,body.dark select{background:#25372d;color:white}
-body.dark .stat{background:#26382e}
-body.dark .label{color:#b0c3b7}
-body.dark .history{border-color:#35473b}
-body.aesthetic{background:#f5eee6}
-body.aesthetic .card{background:#fffaf4}
-body.football{background:#eaf1e8}
-body.anime{background:#f6eefa}
-body.anime .card{background:#fffaff}
+
+.settings-box{
+ background:white;
+ color:#17251f;
+ width:100%;
+ max-width:430px;
+ max-height:85vh;
+ overflow-y:auto;
+ border-radius:20px;
+ padding:20px;
+ animation:popup .2s ease;
+}
+
+@keyframes popup{
+ from{transform:translateY(15px);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+
+.settings-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:15px;
+}
+
+.settings-header h2{
+ margin:0;
+}
+
+.close-settings{
+ width:36px;
+ height:36px;
+ margin:0;
+ padding:0;
+ background:#f0f3f0;
+ color:#333;
+ font-size:20px;
+}
+
+.settings-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.settings-button{
+ min-height:85px;
+ background:#f0f7f2;
+ color:#176b52;
+ border:1px solid #e0eee4;
+ margin:0;
+}
+
+.settings-button span{
+ display:block;
+ font-size:23px;
+ margin-bottom:6px;
+}
+
+.settings-panel{
+ display:none;
+ margin-top:15px;
+ padding-top:15px;
+ border-top:1px solid #e5eee8;
+}
+
+.settings-panel.active{display:block}
+
+.back-button{
+ background:#edf2ee;
+ color:#52645a;
+}
+
+.theme-preview{
+ width:100%;
+ height:125px;
+ border-radius:13px;
+ margin:10px 0;
+ background-size:cover;
+ background-position:center;
+ border:1px solid #dce7df;
+}
+
+.premium-status{
+ padding:12px;
+ background:#f3f8f4;
+ border-radius:10px;
+ margin:10px 0;
+ font-size:13px;
+ font-weight:bold;
+ color:#176b52;
+}
+
 .modal{
  display:none;
  position:fixed;
@@ -82,6 +330,7 @@ body.anime .card{background:#fffaff}
  justify-content:center;
  padding:20px;
 }
+
 .modal-box{
  background:white;
  color:#17251f;
@@ -91,7 +340,9 @@ body.anime .card{background:#fffaff}
  border-radius:17px;
  box-shadow:0 8px 30px #0003;
 }
+
 .modal-box h2{margin-bottom:10px}
+
 .modal-box textarea{
  width:100%;
  min-height:130px;
@@ -102,27 +353,108 @@ body.anime .card{background:#fffaff}
  font-size:13px;
  resize:vertical;
 }
-.modal-actions{display:flex;gap:8px}
+
+.modal-actions{
+ display:flex;
+ gap:8px;
+}
+
 .modal-actions button{flex:1}
-.premium-status{
- padding:12px;
- background:#f3f8f4;
- border-radius:10px;
- margin:10px 0;
- font-size:13px;
- font-weight:bold;
- color:#176b52;
+
+/* CONFETTI */
+
+#confetti{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:99;
+ overflow:hidden;
+}
+
+.piece{
+ position:absolute;
+ top:-15px;
+ width:9px;
+ height:13px;
+ animation:fall 1.7s linear forwards;
+}
+
+@keyframes fall{
+ to{
+  transform:translateY(105vh) rotate(700deg);
+  opacity:0;
+ }
+}
+
+/* DARK MODE */
+
+body.dark{
+ background:#101a16;
+ color:#edf7f0;
+}
+
+body.dark .card{
+ background:#1d2b24ed;
+ color:#edf7f0;
+}
+
+body.dark input,
+body.dark select{
+ background:#25372d;
+ color:white;
+ border-color:#405347;
+}
+
+body.dark .stat{background:#26382e}
+body.dark .label{color:#b0c3b7}
+body.dark .history{border-color:#35473b}
+body.dark .note{color:#b0c3b7}
+body.dark .settings-box{
+ background:#1d2b24;
+ color:#edf7f0;
+}
+body.dark .settings-button{
+ background:#26382e;
+ color:#b9f2d2;
+ border-color:#405347;
+}
+body.dark .settings-panel{border-color:#405347}
+body.dark .back-button{
+ background:#35473b;
+ color:white;
 }
 body.dark .premium-status{
  background:#26382e;
  color:#b9f2d2;
 }
+body.dark .amount{color:#8ce0b4}
+body.dark .close-settings{
+ background:#35473b;
+ color:white;
+}
+
+/* TEMA */
+
+body.aesthetic{background:#f5eee6}
+body.aesthetic .card{background:#fffaf4ed}
+body.football{background:#eaf1e8}
+body.football .card{background:#f8fff5ed}
+body.anime{background:#f6eefa}
+body.anime .card{background:#fffaffed}
 </style>
 </head>
 
-<body>
+<body class="green">
+
 <header>
- <span class="tag">VERSI 1.1</span>
+ <div class="header-top">
+  <span class="tag">VERSI 1.1</span>
+
+  <button class="settings-icon" onclick="openSettings()">
+   ⚙️
+  </button>
+ </div>
+
  <h1>Tabungan Pelajar 💚</h1>
  <p>Mulai menabung, wujudkan impianmu!</p>
 </header>
@@ -134,9 +466,14 @@ body.dark .premium-status{
   <span class="label">TOTAL TABUNGAN</span>
   <span id="percent">0%</span>
  </div>
+
  <div class="amount" id="total">Rp0</div>
  <div class="label" id="targetLabel">Target: Rp1.000.000</div>
- <div class="track"><div class="fill" id="bar"></div></div>
+
+ <div class="track">
+  <div class="fill" id="bar"></div>
+ </div>
+
  <div class="row label">
   <span id="progressText">0% tercapai</span>
   <span id="remaining">Kurang Rp1.000.000</span>
@@ -148,6 +485,7 @@ body.dark .premium-status{
   <span class="label">TOTAL SETORAN</span>
   <b id="transactions">0 kali</b>
  </div>
+
  <div class="stat">
   <span class="label">TARGET</span>
   <b id="targetShort">Rp1 juta</b>
@@ -156,6 +494,7 @@ body.dark .premium-status{
 
 <section class="card">
  <h2>🎯 Atur Target Tabungan</h2>
+
  <label class="label">Nama tabungan</label>
  <input id="goalName" maxlength="40" placeholder="Contoh: Tabungan PS 5">
 
@@ -163,11 +502,15 @@ body.dark .premium-status{
  <input id="targetInput" type="number" min="1" placeholder="Contoh: 5000000">
 
  <button class="secondary" onclick="saveTarget()">Simpan Target</button>
- <p class="note">Target bisa diubah kapan saja. Saldo tidak memiliki batas maksimal.</p>
+
+ <p class="note">
+  Target bisa diubah kapan saja. Saldo tidak memiliki batas maksimal.
+ </p>
 </section>
 
 <section class="card">
  <h2>💰 Tambah Setoran</h2>
+
  <label class="label">Nominal setoran (minimal Rp1.000)</label>
  <input id="depositInput" type="number" min="1000" step="1000" placeholder="Masukkan nominal">
 
@@ -175,7 +518,10 @@ body.dark .premium-status{
  <input id="depositNote" maxlength="60" placeholder="Contoh: Uang jajan">
 
  <button class="primary" onclick="deposit()">+ Simpan Setoran</button>
- <p class="note">Kamu bebas menentukan nominal setoran selama minimal Rp1.000.</p>
+
+ <p class="note">
+  Kamu bebas menentukan nominal setoran selama minimal Rp1.000.
+ </p>
 </section>
 
 <section class="card">
@@ -185,92 +531,163 @@ body.dark .premium-status{
 </section>
 
 <section class="card">
- <h2>🎨 Tema Aplikasi</h2>
- <p class="note">Tema khusus termasuk fitur Premium Rp5.000/bulan.</p>
- <select id="themeSelect" onchange="changeTheme()">
-  <option value="green">Hijau (Gratis)</option>
-  <option value="anime">Anime (Premium)</option>
-  <option value="football">Sepak Bola (Premium)</option>
-  <option value="aesthetic">Aesthetic (Premium)</option>
-  <option value="dark">Dark Mode (Premium)</option>
- </select>
- <button class="premium" onclick="premiumInfo()">⭐ Lihat Premium Rp5.000/bulan</button>
-</section>
-
-<!-- FITUR PREMIUM TESTING BARU -->
-<section class="card">
- <h2>🔐 Premium Testing</h2>
- <p class="note">
-  Area pengujian fitur Premium untuk pembuat aplikasi.
-  Masukkan kode rahasia untuk membuka fitur Premium.
- </p>
-
- <div id="premiumStatus" class="premium-status">
-  Status: Gratis
- </div>
-
- <label class="label">Kode rahasia Premium Testing</label>
- <input
-  type="password"
-  id="premiumCode"
-  placeholder="Masukkan kode rahasia"
-  autocomplete="off"
- >
-
- <button class="premium" onclick="activatePremium()">
-  ⭐ Aktifkan Premium Testing
- </button>
-
- <button class="danger" onclick="deactivatePremium()">
-  Nonaktifkan Premium Testing
- </button>
-
- <p class="note">
-  Premium Testing hanya untuk pengujian. Fitur ini tidak melakukan pembayaran.
- </p>
-</section>
-
-<section class="card">
- <h2>👤 Profil Tabungan</h2>
- <label class="label">Nama pemilik</label>
- <input id="profileName" maxlength="30" placeholder="Nama kamu">
- <button class="secondary" onclick="saveProfile()">Simpan Nama</button>
- <p class="note">Foto profil dan nama tabungan khusus termasuk fitur Premium.</p>
-</section>
-
-<section class="card">
- <h2>🔔 Efek Menabung</h2>
- <label>
-  <input type="checkbox" id="soundToggle" checked style="width:auto">
-  Sound Cling! (Gratis)
- </label>
- <br>
- <label>
-  <input type="checkbox" id="confettiToggle" checked style="width:auto">
-  Confetti (Gratis)
- </label>
- <br>
- <label>
-  <input type="checkbox" id="stickerToggle" checked style="width:auto">
-  Stiker sederhana (Gratis)
- </label>
- <button class="secondary" onclick="saveEffects()">Simpan Pengaturan</button>
-</section>
-
-<section class="card">
  <div id="motivation" class="note">🌱 Mulai menabung hari ini!</div>
+
  <button class="secondary" onclick="shareData()">Bagikan Ringkasan</button>
  <button class="danger" onclick="resetData()">Reset Semua Tabungan</button>
 </section>
 
 </main>
 
+<!-- MENU PENGATURAN POPUP -->
+
+<div class="settings-modal" id="settingsModal" onclick="outsideSettings(event)">
+ <div class="settings-box">
+
+  <div class="settings-header">
+   <h2>⚙️ Pengaturan</h2>
+   <button class="close-settings" onclick="closeSettings()">✕</button>
+  </div>
+
+  <p class="note">Pilih pengaturan yang ingin kamu ubah.</p>
+
+  <div class="settings-grid" id="settingsGrid">
+
+   <button class="settings-button" onclick="openPanel('themePanel')">
+    <span>🎨</span>
+    Tema Aplikasi
+   </button>
+
+   <button class="settings-button" onclick="openPanel('premiumPanel')">
+    <span>⭐</span>
+    Premium Testing
+   </button>
+
+   <button class="settings-button" onclick="openPanel('profilePanel')">
+    <span>👤</span>
+    Profil Tabungan
+   </button>
+
+   <button class="settings-button" onclick="openPanel('effectsPanel')">
+    <span>🔔</span>
+    Efek Menabung
+   </button>
+
+  </div>
+
+  <!-- TEMA -->
+
+  <div class="settings-panel" id="themePanel">
+   <h2>🎨 Tema Aplikasi</h2>
+
+   <label class="label">Pilih tema</label>
+   <select id="themeSelect" onchange="changeTheme()">
+    <option value="green">Hijau (Gratis)</option>
+    <option value="anime">Anime (Premium)</option>
+    <option value="football">Sepak Bola (Premium)</option>
+    <option value="aesthetic">Aesthetic (Premium)</option>
+    <option value="dark">Dark Mode (Premium)</option>
+   </select>
+
+   <div id="themePreview" class="theme-preview"></div>
+   <p class="note" id="themeDescription"></p>
+
+   <button class="premium" onclick="premiumInfo()">
+    ⭐ Lihat Premium Rp5.000/bulan
+   </button>
+
+   <button class="back-button" onclick="backSettings()">Kembali</button>
+  </div>
+
+  <!-- PREMIUM -->
+
+  <div class="settings-panel" id="premiumPanel">
+   <h2>🔐 Premium Testing</h2>
+
+   <p class="note">
+    Area pengujian fitur Premium untuk pembuat aplikasi.
+   </p>
+
+   <div id="premiumStatus" class="premium-status">Status: Gratis</div>
+
+   <label class="label">Kode rahasia Premium Testing</label>
+   <input type="password" id="premiumCode"
+    placeholder="Masukkan kode rahasia" autocomplete="off">
+
+   <button class="premium" onclick="activatePremium()">
+    ⭐ Aktifkan Premium Testing
+   </button>
+
+   <button class="danger" onclick="deactivatePremium()">
+    Nonaktifkan Premium Testing
+   </button>
+
+   <p class="note">
+    Premium Testing hanya untuk pengujian dan tidak melakukan pembayaran.
+   </p>
+
+   <button class="back-button" onclick="backSettings()">Kembali</button>
+  </div>
+
+  <!-- PROFIL -->
+
+  <div class="settings-panel" id="profilePanel">
+   <h2>👤 Profil Tabungan</h2>
+
+   <label class="label">Nama pemilik</label>
+   <input id="profileName" maxlength="30" placeholder="Nama kamu">
+
+   <button class="secondary" onclick="saveProfile()">Simpan Nama</button>
+
+   <p class="note">
+    Foto profil dan nama tabungan khusus termasuk fitur Premium.
+   </p>
+
+   <button class="back-button" onclick="backSettings()">Kembali</button>
+  </div>
+
+  <!-- EFEK -->
+
+  <div class="settings-panel" id="effectsPanel">
+   <h2>🔔 Efek Menabung</h2>
+
+   <label>
+    <input type="checkbox" id="soundToggle" style="width:auto">
+    Sound Cling! (Gratis)
+   </label>
+
+   <br>
+
+   <label>
+    <input type="checkbox" id="confettiToggle" style="width:auto">
+    Confetti (Gratis)
+   </label>
+
+   <br>
+
+   <label>
+    <input type="checkbox" id="stickerToggle" style="width:auto">
+    Stiker sederhana (Gratis)
+   </label>
+
+   <button class="secondary" onclick="saveEffects()">Simpan Pengaturan</button>
+
+   <button class="back-button" onclick="backSettings()">Kembali</button>
+  </div>
+
+ </div>
+</div>
+
+<!-- MODAL BAGIKAN -->
+
 <div id="shareModal" class="modal">
  <div class="modal-box">
   <h2>📤 Bagikan Ringkasan</h2>
-  <p class="note">Salin ringkasan tabunganmu untuk dibagikan.</p>
+  <p class="note">Salin ringkasan tabunganmu.</p>
+
   <textarea id="shareText" readonly></textarea>
   <p id="shareStatus" class="note"></p>
+
   <div class="modal-actions">
    <button class="primary" onclick="copySummary()">Salin</button>
    <button class="danger" onclick="closeShare()">Tutup</button>
@@ -278,10 +695,14 @@ body.dark .premium-status{
  </div>
 </div>
 
+<!-- MODAL RESET -->
+
 <div id="resetModal" class="modal">
  <div class="modal-box">
   <h2>⚠️ Reset Semua Tabungan?</h2>
-  <p>Seluruh saldo dan riwayat setoran akan dihapus. Target, nama, dan pengaturan aplikasi tetap disimpan.</p>
+
+  <p>Seluruh saldo dan riwayat setoran akan dihapus. Target, nama, dan pengaturan tetap disimpan.</p>
+
   <div class="modal-actions">
    <button class="danger" onclick="confirmReset()">Ya, Reset</button>
    <button class="secondary" onclick="closeReset()">Batal</button>
@@ -297,7 +718,22 @@ const OLD_KEY="tabunganDays";
 const PREMIUM_KEY="tabunganPremiumTesting";
 const PREMIUM_CODE="SHAKA2026";
 
-let data;
+const themeImages={
+ green:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200",
+ anime:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200",
+ football:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200",
+ aesthetic:"https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1200",
+ dark:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200"
+};
+
+const themeDescriptions={
+ green:"Tema hijau untuk tampilan awal aplikasi.",
+ anime:"Tema anime dengan latar bernuansa fantasi.",
+ football:"Tema sepak bola dengan latar lapangan.",
+ aesthetic:"Tema aesthetic dengan latar tanaman.",
+ dark:"Tema gelap dengan latar langit malam."
+};
+
 let premiumActive=localStorage.getItem(PREMIUM_KEY)==="true";
 
 function money(n){
@@ -308,13 +744,19 @@ function loadData(){
  let current=localStorage.getItem(KEY);
 
  if(current){
-  try{return JSON.parse(current)}catch(e){}
+  try{
+   let parsed=JSON.parse(current);
+   if(parsed && Array.isArray(parsed.transactions)){
+    return parsed;
+   }
+  }catch(e){}
  }
 
  let old=[];
+
  try{
   old=JSON.parse(localStorage.getItem(OLD_KEY)||"[]");
- }catch(e){old=[]}
+ }catch(e){old=[];}
 
  let transactions=old.map((day,index)=>({
   id:index+1,
@@ -335,7 +777,7 @@ function loadData(){
  };
 }
 
-data=loadData();
+let data=loadData();
 
 function totalMoney(){
  return data.transactions.reduce((sum,t)=>sum+Number(t.amount),0);
@@ -346,13 +788,49 @@ function save(){
  render();
 }
 
+/* PENGATURAN */
+
+function openSettings(){
+ document.getElementById("settingsModal").classList.add("show");
+ document.getElementById("settingsGrid").style.display="grid";
+ closePanels();
+}
+
+function closeSettings(){
+ document.getElementById("settingsModal").classList.remove("show");
+ closePanels();
+}
+
+function outsideSettings(e){
+ if(e.target.id==="settingsModal")closeSettings();
+}
+
+function openPanel(id){
+ closePanels();
+ document.getElementById("settingsGrid").style.display="none";
+ document.getElementById(id).classList.add("active");
+}
+
+function closePanels(){
+ document.querySelectorAll(".settings-panel").forEach(p=>{
+  p.classList.remove("active");
+ });
+}
+
+function backSettings(){
+ closePanels();
+ document.getElementById("settingsGrid").style.display="grid";
+}
+
+/* PREMIUM */
+
 function updatePremiumStatus(){
  let status=document.getElementById("premiumStatus");
  if(!status)return;
 
  status.textContent=premiumActive
-  ?"⭐ Status: PREMIUM TESTING AKTIF"
-  :"Status: Gratis";
+ ?"⭐ Status: PREMIUM TESTING AKTIF"
+ :"Status: Gratis";
 }
 
 function activatePremium(){
@@ -361,15 +839,12 @@ function activatePremium(){
  if(code===PREMIUM_CODE){
   premiumActive=true;
   localStorage.setItem(PREMIUM_KEY,"true");
-
   document.getElementById("premiumCode").value="";
-
   updatePremiumStatus();
   render();
-
   alert("⭐ Premium Testing berhasil diaktifkan!");
  }else{
-  alert("❌ Kode rahasia salah! Silakan coba lagi.");
+  alert("❌ Kode rahasia salah!");
  }
 }
 
@@ -379,25 +854,56 @@ function deactivatePremium(){
   return;
  }
 
- let confirmOff=confirm("Yakin ingin menonaktifkan Premium Testing?");
- if(!confirmOff)return;
+ if(!confirm("Yakin ingin menonaktifkan Premium Testing?"))return;
 
  premiumActive=false;
  localStorage.removeItem(PREMIUM_KEY);
 
- if(data.theme!=="green"){
-  data.theme="green";
- }
+ if(data.theme!=="green")data.theme="green";
 
  save();
  updatePremiumStatus();
-
  alert("Premium Testing berhasil dinonaktifkan.");
 }
 
+/* TEMA */
+
+function updateThemePreview(){
+ let theme=data.theme||"green";
+
+ document.getElementById("themePreview").style.backgroundImage=
+  "url('"+themeImages[theme]+"')";
+
+ document.getElementById("themeDescription").textContent=
+  themeDescriptions[theme];
+}
+
+function changeTheme(){
+ let theme=document.getElementById("themeSelect").value;
+
+ if(theme!=="green"&&!premiumActive){
+  alert("Tema ini khusus Premium!");
+  document.getElementById("themeSelect").value=data.theme;
+  return;
+ }
+
+ data.theme=theme;
+ save();
+}
+
+function premiumInfo(){
+ alert(
+  "PREMIUM TABUNGAN PELAJAR\n\n"+
+  "Rp5.000 per bulan.\n\n"+
+  "Fitur: tema anime, sepak bola, aesthetic, dark mode, ikon aplikasi, foto profil, dan nama tabungan khusus.\n\n"+
+  "Pembayaran belum aktif. Premium Testing hanya untuk pengujian."
+ );
+}
+
+/* RENDER */
+
 function render(){
- // Pengguna tanpa akses Premium hanya dapat menggunakan tema Hijau.
- if(!premiumActive && data.theme!=="green"){
+ if(!premiumActive&&data.theme!=="green"){
   data.theme="green";
  }
 
@@ -407,6 +913,7 @@ function render(){
  document.getElementById("total").textContent=money(total);
  document.getElementById("percent").textContent=Math.floor(percent)+"%";
  document.getElementById("bar").style.width=Math.min(100,percent)+"%";
+
  document.getElementById("progressText").textContent=
   percent>=100?"Target tercapai!":Math.floor(percent)+"% tercapai";
 
@@ -466,25 +973,31 @@ function render(){
  document.getElementById("confettiToggle").checked=data.confetti;
  document.getElementById("stickerToggle").checked=data.sticker;
 
- document.body.className=data.theme==="green"?"":data.theme;
+ document.body.className=data.theme;
 
+ updateThemePreview();
  updatePremiumStatus();
 }
+
+/* TARGET */
 
 function saveTarget(){
  let name=document.getElementById("goalName").value.trim();
  let target=Number(document.getElementById("targetInput").value);
 
- if(!target||target<=0){
+ if(!Number.isSafeInteger(target)||target<=0){
   alert("Masukkan target yang benar!");
   return;
  }
 
  data.goalName=name||"Tabungan Saya";
  data.target=target;
+
  save();
  alert("Target berhasil diperbarui!");
 }
+
+/* SETORAN */
 
 function deposit(){
  let input=document.getElementById("depositInput");
@@ -510,26 +1023,30 @@ function deposit(){
  });
 
  save();
+
  input.value="";
  document.getElementById("depositNote").value="";
 
  if(data.sound)playCling();
  if(data.confetti)celebrate();
-
  if(data.sticker)alert("🌟 Semangat menabung!");
 }
 
+/* SUARA */
+
 function playCling(){
  try{
-  let audio=new (window.AudioContext||window.webkitAudioContext)();
+  let audio=new(window.AudioContext||window.webkitAudioContext)();
   let oscillator=audio.createOscillator();
   let gain=audio.createGain();
 
   oscillator.connect(gain);
   gain.connect(audio.destination);
+
   oscillator.type="sine";
   oscillator.frequency.setValueAtTime(880,audio.currentTime);
   oscillator.frequency.exponentialRampToValueAtTime(1320,audio.currentTime+.12);
+
   gain.gain.setValueAtTime(.18,audio.currentTime);
   gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.45);
 
@@ -537,6 +1054,8 @@ function playCling(){
   oscillator.stop(audio.currentTime+.45);
  }catch(e){}
 }
+
+/* CONFETTI */
 
 function celebrate(){
  let box=document.getElementById("confetti");
@@ -546,8 +1065,7 @@ function celebrate(){
   let p=document.createElement("div");
   p.className="piece";
   p.style.left=Math.random()*100+"%";
-  p.style.background=
-   ["#27a875","#f5bd42","#ef7292","#62a9e8"][i%4];
+  p.style.background=["#27a875","#f5bd42","#ef7292","#62a9e8"][i%4];
   p.style.animationDelay=Math.random()*.5+"s";
   box.appendChild(p);
  }
@@ -555,33 +1073,15 @@ function celebrate(){
  setTimeout(()=>box.innerHTML="",2500);
 }
 
-function changeTheme(){
- let theme=document.getElementById("themeSelect").value;
-
- if(theme!=="green" && !premiumActive){
-  alert("Tema ini khusus Premium. Aktifkan Premium Testing untuk mencobanya.");
-  document.getElementById("themeSelect").value=data.theme;
-  return;
- }
-
- data.theme=theme;
- save();
-}
-
-function premiumInfo(){
- alert(
-  "PREMIUM TABUNGAN PELAJAR\n\n"+
-  "Rp5.000 per bulan.\n\n"+
-  "Fitur: tema anime, bola, aesthetic, dark mode, ikon aplikasi, foto profil, dan nama tabungan khusus.\n\n"+
-  "Pembayaran belum aktif. Premium Testing adalah fitur uji coba lokal dan bukan pembayaran sungguhan."
- );
-}
+/* PROFIL */
 
 function saveProfile(){
  data.profileName=document.getElementById("profileName").value.trim();
  save();
  alert("Nama berhasil disimpan!");
 }
+
+/* EFEK */
 
 function saveEffects(){
  data.sound=document.getElementById("soundToggle").checked;
@@ -591,23 +1091,20 @@ function saveEffects(){
  alert("Pengaturan efek berhasil disimpan!");
 }
 
-async function shareData(){
- let total=totalMoney();
+/* BAGIKAN */
 
+async function shareData(){
  let text=
   "TABUNGAN PELAJAR V1.1\n"+
   "Nama: "+(data.profileName||"Pengguna")+"\n"+
   "Tujuan: "+data.goalName+"\n"+
-  "Total: "+money(total)+"\n"+
+  "Total: "+money(totalMoney())+"\n"+
   "Target: "+money(data.target)+"\n"+
   "Transaksi: "+data.transactions.length;
 
  if(navigator.share){
   try{
-   await navigator.share({
-    title:"Tabungan Pelajar",
-    text:text
-   });
+   await navigator.share({title:"Tabungan Pelajar",text:text});
    return;
   }catch(e){}
  }
@@ -622,7 +1119,7 @@ async function copySummary(){
  let status=document.getElementById("shareStatus");
 
  try{
-  if(navigator.clipboard && window.isSecureContext){
+  if(navigator.clipboard&&window.isSecureContext){
    await navigator.clipboard.writeText(text);
   }else{
    let area=document.getElementById("shareText");
@@ -630,10 +1127,8 @@ async function copySummary(){
    area.select();
    area.setSelectionRange(0,area.value.length);
 
-   let copied=document.execCommand("copy");
-
-   if(!copied){
-    status.textContent="Salin otomatis gagal. Tekan lama teks lalu pilih Salin.";
+   if(!document.execCommand("copy")){
+    status.textContent="Tekan lama teks lalu pilih Salin.";
     return;
    }
   }
@@ -648,6 +1143,8 @@ function closeShare(){
  document.getElementById("shareModal").style.display="none";
 }
 
+/* RESET */
+
 function resetData(){
  document.getElementById("resetModal").style.display="flex";
 }
@@ -658,14 +1155,13 @@ function closeReset(){
 
 function confirmReset(){
  data.transactions=[];
-
  localStorage.removeItem(OLD_KEY);
-
  save();
  closeReset();
-
  alert("Semua tabungan dan riwayat berhasil direset!");
 }
+
+/* MULAI */
 
 render();
 </script>
