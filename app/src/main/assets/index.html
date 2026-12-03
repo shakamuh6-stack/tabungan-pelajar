@@ -72,8 +72,7 @@ body.aesthetic .card{background:#fffaf4}
 body.football{background:#eaf1e8}
 body.anime{background:#f6eefa}
 body.anime .card{background:#fffaff}
- .modal
- {
+.modal{
  display:none;
  position:fixed;
  inset:0;
@@ -103,11 +102,21 @@ body.anime .card{background:#fffaff}
  font-size:13px;
  resize:vertical;
 }
-.modal-actions{
- display:flex;
- gap:8px;
-}
+.modal-actions{display:flex;gap:8px}
 .modal-actions button{flex:1}
+.premium-status{
+ padding:12px;
+ background:#f3f8f4;
+ border-radius:10px;
+ margin:10px 0;
+ font-size:13px;
+ font-weight:bold;
+ color:#176b52;
+}
+body.dark .premium-status{
+ background:#26382e;
+ color:#b9f2d2;
+}
 </style>
 </head>
 
@@ -188,6 +197,39 @@ body.anime .card{background:#fffaff}
  <button class="premium" onclick="premiumInfo()">⭐ Lihat Premium Rp5.000/bulan</button>
 </section>
 
+<!-- FITUR PREMIUM TESTING BARU -->
+<section class="card">
+ <h2>🔐 Premium Testing</h2>
+ <p class="note">
+  Area pengujian fitur Premium untuk pembuat aplikasi.
+  Masukkan kode rahasia untuk membuka fitur Premium.
+ </p>
+
+ <div id="premiumStatus" class="premium-status">
+  Status: Gratis
+ </div>
+
+ <label class="label">Kode rahasia Premium Testing</label>
+ <input
+  type="password"
+  id="premiumCode"
+  placeholder="Masukkan kode rahasia"
+  autocomplete="off"
+ >
+
+ <button class="premium" onclick="activatePremium()">
+  ⭐ Aktifkan Premium Testing
+ </button>
+
+ <button class="danger" onclick="deactivatePremium()">
+  Nonaktifkan Premium Testing
+ </button>
+
+ <p class="note">
+  Premium Testing hanya untuk pengujian. Fitur ini tidak melakukan pembayaran.
+ </p>
+</section>
+
 <section class="card">
  <h2>👤 Profil Tabungan</h2>
  <label class="label">Nama pemilik</label>
@@ -252,8 +294,11 @@ body.anime .card{background:#fffaff}
 <script>
 const KEY="tabunganPelajarV11";
 const OLD_KEY="tabunganDays";
+const PREMIUM_KEY="tabunganPremiumTesting";
+const PREMIUM_CODE="SHAKA2026";
 
 let data;
+let premiumActive=localStorage.getItem(PREMIUM_KEY)==="true";
 
 function money(n){
  return "Rp"+Number(n).toLocaleString("id-ID");
@@ -301,7 +346,61 @@ function save(){
  render();
 }
 
+function updatePremiumStatus(){
+ let status=document.getElementById("premiumStatus");
+ if(!status)return;
+
+ status.textContent=premiumActive
+  ?"⭐ Status: PREMIUM TESTING AKTIF"
+  :"Status: Gratis";
+}
+
+function activatePremium(){
+ let code=document.getElementById("premiumCode").value.trim();
+
+ if(code===PREMIUM_CODE){
+  premiumActive=true;
+  localStorage.setItem(PREMIUM_KEY,"true");
+
+  document.getElementById("premiumCode").value="";
+
+  updatePremiumStatus();
+  render();
+
+  alert("⭐ Premium Testing berhasil diaktifkan!");
+ }else{
+  alert("❌ Kode rahasia salah! Silakan coba lagi.");
+ }
+}
+
+function deactivatePremium(){
+ if(!premiumActive){
+  alert("Premium Testing belum aktif!");
+  return;
+ }
+
+ let confirmOff=confirm("Yakin ingin menonaktifkan Premium Testing?");
+ if(!confirmOff)return;
+
+ premiumActive=false;
+ localStorage.removeItem(PREMIUM_KEY);
+
+ if(data.theme!=="green"){
+  data.theme="green";
+ }
+
+ save();
+ updatePremiumStatus();
+
+ alert("Premium Testing berhasil dinonaktifkan.");
+}
+
 function render(){
+ // Pengguna tanpa akses Premium hanya dapat menggunakan tema Hijau.
+ if(!premiumActive && data.theme!=="green"){
+  data.theme="green";
+ }
+
  let total=totalMoney();
  let percent=data.target>0?total/data.target*100:0;
 
@@ -368,6 +467,8 @@ function render(){
  document.getElementById("stickerToggle").checked=data.sticker;
 
  document.body.className=data.theme==="green"?"":data.theme;
+
+ updatePremiumStatus();
 }
 
 function saveTarget(){
@@ -416,7 +517,6 @@ function deposit(){
  if(data.confetti)celebrate();
 
  if(data.sticker)alert("🌟 Semangat menabung!");
-
 }
 
 function playCling(){
@@ -451,24 +551,30 @@ function celebrate(){
   p.style.animationDelay=Math.random()*.5+"s";
   box.appendChild(p);
  }
+
  setTimeout(()=>box.innerHTML="",2500);
 }
 
 function changeTheme(){
  let theme=document.getElementById("themeSelect").value;
 
- if(theme!=="green"){
-  alert("Tema ini termasuk Premium Rp5.000/bulan. Pembayaran Premium belum tersedia.");
+ if(theme!=="green" && !premiumActive){
+  alert("Tema ini khusus Premium. Aktifkan Premium Testing untuk mencobanya.");
   document.getElementById("themeSelect").value=data.theme;
   return;
  }
 
- data.theme="green";
+ data.theme=theme;
  save();
 }
 
 function premiumInfo(){
- alert("PREMIUM TABUNGAN PELAJAR\n\nRp5.000 per bulan.\n\nFitur: tema anime, bola, aesthetic, dark mode, ikon aplikasi, foto profil, dan nama tabungan khusus.\n\nPembayaran belum aktif. Jangan melakukan pembayaran melalui aplikasi ini.");
+ alert(
+  "PREMIUM TABUNGAN PELAJAR\n\n"+
+  "Rp5.000 per bulan.\n\n"+
+  "Fitur: tema anime, bola, aesthetic, dark mode, ikon aplikasi, foto profil, dan nama tabungan khusus.\n\n"+
+  "Pembayaran belum aktif. Premium Testing adalah fitur uji coba lokal dan bukan pembayaran sungguhan."
+ );
 }
 
 function saveProfile(){
@@ -496,7 +602,6 @@ async function shareData(){
   "Target: "+money(data.target)+"\n"+
   "Transaksi: "+data.transactions.length;
 
- // Coba fitur berbagi Android terlebih dahulu
  if(navigator.share){
   try{
    await navigator.share({
@@ -504,12 +609,9 @@ async function shareData(){
     text:text
    });
    return;
-  }catch(e){
-   // Jika gagal atau tidak tersedia, tampilkan alternatif
-  }
+  }catch(e){}
  }
 
- // Alternatif yang kompatibel dengan WebView
  document.getElementById("shareText").value=text;
  document.getElementById("shareStatus").textContent="";
  document.getElementById("shareModal").style.display="flex";
@@ -544,7 +646,7 @@ async function copySummary(){
 
 function closeShare(){
  document.getElementById("shareModal").style.display="none";
-   }
+}
 
 function resetData(){
  document.getElementById("resetModal").style.display="flex";
@@ -557,18 +659,15 @@ function closeReset(){
 function confirmReset(){
  data.transactions=[];
 
- // Hapus data tabungan lama hasil migrasi
  localStorage.removeItem(OLD_KEY);
 
  save();
-
  closeReset();
 
  alert("Semua tabungan dan riwayat berhasil direset!");
- }
+}
 
 render();
 </script>
 </body>
-  </html>
-  
+</html>
