@@ -4,167 +4,453 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tabungan Pelajar</title>
+<title>Tabungan Pelajar V1.1</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f7f5;color:#17251f;font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#176b52,#24966e);color:white;padding:28px 20px 40px;border-radius:0 0 25px 25px}
-header h1{margin:10px 0;font-size:25px}
-main{max-width:550px;margin:-20px auto 20px;padding:0 15px}
-.card{background:white;border-radius:17px;padding:18px;margin-bottom:14px;box-shadow:0 4px 15px #0000000c}
+body{
+ margin:0;background:#f3f7f5;color:#17251f;
+ font-family:Arial,sans-serif;transition:.2s
+}
+header{
+ background:linear-gradient(135deg,#176b52,#24966e);
+ color:white;padding:25px 20px 40px;
+ border-radius:0 0 25px 25px
+}
+header h1{margin:8px 0;font-size:25px}
+header p{font-size:13px;margin:0}
+main{max-width:550px;margin:-20px auto 25px;padding:0 15px}
+.card{
+ background:white;border-radius:17px;padding:18px;
+ margin-bottom:14px;box-shadow:0 4px 15px #0000000c
+}
 .label{font-size:12px;color:#718078}
-.amount{font-size:30px;font-weight:bold;color:#176b52;margin:9px 0}
+.amount{font-size:29px;font-weight:bold;color:#176b52;margin:10px 0}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .track{height:11px;background:#e7eee9;border-radius:20px;margin:15px 0;overflow:hidden}
-.fill{height:100%;width:0;background:#27a875;transition:.3s}
-.row{display:flex;justify-content:space-between;gap:8px}
+.fill{height:100%;background:#27a875;width:0;transition:.3s}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:#f1f8f4;padding:13px;border-radius:12px}
-.stat b{display:block;font-size:19px;margin-top:7px}
-h2{font-size:17px;margin:0 0 12px}
-.days{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:380px;overflow:auto}
-.day{padding:10px;border:1px solid #e3ebe6;border-radius:10px;font-size:13px}
-.day input{accent-color:#176b52;width:17px;height:17px;vertical-align:middle}
-.done{background:#e8f5ef;border-color:#a8d8be}
-button{width:100%;padding:14px;border:0;border-radius:11px;font-weight:bold;font-size:14px;margin-top:8px}
+.stat b{display:block;font-size:17px;margin-top:7px}
+h2{font-size:17px;margin:0 0 13px}
+input,select{
+ width:100%;padding:13px;border:1px solid #dce7df;
+ border-radius:10px;font-size:14px;background:white;color:#17251f;
+ margin:7px 0 12px
+}
+button{
+ width:100%;padding:13px;border:0;border-radius:11px;
+ font-weight:bold;font-size:14px;margin-top:7px;cursor:pointer
+}
 .primary{background:#176b52;color:white}
 .secondary{background:#e8f5ef;color:#176b52}
+.premium{background:#f3e7ba;color:#735411}
 .danger{background:#fff0ef;color:#b23b34}
 .note{font-size:12px;color:#718078;line-height:1.5}
+.history{border-bottom:1px solid #edf1ed;padding:11px 0;font-size:13px}
+.history:last-child{border:0}
+.tag{font-size:11px;background:#e8f5ef;color:#176b52;padding:5px 8px;border-radius:20px}
+#confetti{
+ position:fixed;inset:0;pointer-events:none;z-index:99;
+ overflow:hidden
+}
+.piece{
+ position:absolute;top:-15px;width:9px;height:13px;
+ animation:fall 1.7s linear forwards
+}
+@keyframes fall{
+ to{transform:translateY(105vh) rotate(700deg);opacity:0}
+}
+body.dark{background:#101a16;color:#edf7f0}
+body.dark .card{background:#1d2b24;color:#edf7f0}
+body.dark input,body.dark select{background:#25372d;color:white}
+body.dark .stat{background:#26382e}
+body.dark .label{color:#b0c3b7}
+body.dark .history{border-color:#35473b}
+body.aesthetic{background:#f5eee6}
+body.aesthetic .card{background:#fffaf4}
+body.football{background:#eaf1e8}
+body.anime{background:#f6eefa}
+body.anime .card{background:#fffaff}
 </style>
 </head>
+
 <body>
 <header>
-<div>🎓 MISI 100 HARI</div>
-<h1>Tabungan Pelajar</h1>
-<div>Mulai menabung, wujudkan impianmu!</div>
+ <span class="tag">VERSI 1.1</span>
+ <h1>Tabungan Pelajar 💚</h1>
+ <p>Mulai menabung, wujudkan impianmu!</p>
 </header>
+
 <main>
+
 <section class="card">
-<div class="row">
-<span class="label">TOTAL TABUNGAN</span>
-<span id="percent">0%</span>
-</div>
-<div class="amount" id="total">Rp0</div>
-<div class="label">Target: Rp1.000.000</div>
-<div class="track"><div class="fill" id="bar"></div></div>
-<div class="row label">
-<span id="daysCount">0 dari 100 hari</span>
-<span id="remaining">Kurang Rp1.000.000</span>
-</div>
+ <div class="row">
+  <span class="label">TOTAL TABUNGAN</span>
+  <span id="percent">0%</span>
+ </div>
+ <div class="amount" id="total">Rp0</div>
+ <div class="label" id="targetLabel">Target: Rp1.000.000</div>
+ <div class="track"><div class="fill" id="bar"></div></div>
+ <div class="row label">
+  <span id="progressText">0% tercapai</span>
+  <span id="remaining">Kurang Rp1.000.000</span>
+ </div>
 </section>
 
 <section class="card stats">
-<div class="stat">
-<span class="label">SETORAN HARIAN</span>
-<b>Rp10.000</b>
-</div>
-<div class="stat">
-<span class="label">TARGET WAKTU</span>
-<b>100 Hari</b>
-</div>
+ <div class="stat">
+  <span class="label">TOTAL SETORAN</span>
+  <b id="transactions">0 kali</b>
+ </div>
+ <div class="stat">
+  <span class="label">TARGET</span>
+  <b id="targetShort">Rp1 juta</b>
+ </div>
 </section>
 
 <section class="card">
-<h2>📅 Checklist Menabung</h2>
-<div class="days" id="days"></div>
-<p class="note">Centang hari jika kamu sudah menabung Rp10.000. Data disimpan otomatis di HP.</p>
+ <h2>🎯 Atur Target Tabungan</h2>
+ <label class="label">Nama tabungan</label>
+ <input id="goalName" maxlength="40" placeholder="Contoh: Tabungan PS 5">
+
+ <label class="label">Nominal target (Rp)</label>
+ <input id="targetInput" type="number" min="1" placeholder="Contoh: 5000000">
+
+ <button class="secondary" onclick="saveTarget()">Simpan Target</button>
+ <p class="note">Target bisa diubah kapan saja. Saldo tidak memiliki batas maksimal.</p>
 </section>
 
 <section class="card">
-<div id="motivation" class="note">🌱 Mulai dari hari pertama. Kamu pasti bisa!</div>
-<button class="primary" onclick="nextDay()">+ Tambah Tabungan Rp10.000</button>
-<button class="secondary" onclick="shareData()">Bagikan Ringkasan</button>
-<button class="danger" onclick="resetData()">Reset Tabungan</button>
+ <h2>💰 Tambah Setoran</h2>
+ <label class="label">Nominal setoran (minimal Rp1.000)</label>
+ <input id="depositInput" type="number" min="1000" step="1000" placeholder="Masukkan nominal">
+
+ <label class="label">Catatan (opsional)</label>
+ <input id="depositNote" maxlength="60" placeholder="Contoh: Uang jajan">
+
+ <button class="primary" onclick="deposit()">+ Simpan Setoran</button>
+ <p class="note">Kamu bebas menentukan nominal setoran selama minimal Rp1.000.</p>
 </section>
+
+<section class="card">
+ <h2>📜 Riwayat Tabungan</h2>
+ <div id="history"></div>
+ <p class="note" id="emptyHistory">Belum ada transaksi.</p>
+</section>
+
+<section class="card">
+ <h2>🎨 Tema Aplikasi</h2>
+ <p class="note">Tema khusus termasuk fitur Premium Rp5.000/bulan.</p>
+ <select id="themeSelect" onchange="changeTheme()">
+  <option value="green">Hijau (Gratis)</option>
+  <option value="anime">Anime (Premium)</option>
+  <option value="football">Sepak Bola (Premium)</option>
+  <option value="aesthetic">Aesthetic (Premium)</option>
+  <option value="dark">Dark Mode (Premium)</option>
+ </select>
+ <button class="premium" onclick="premiumInfo()">⭐ Lihat Premium Rp5.000/bulan</button>
+</section>
+
+<section class="card">
+ <h2>👤 Profil Tabungan</h2>
+ <label class="label">Nama pemilik</label>
+ <input id="profileName" maxlength="30" placeholder="Nama kamu">
+ <button class="secondary" onclick="saveProfile()">Simpan Nama</button>
+ <p class="note">Foto profil dan nama tabungan khusus termasuk fitur Premium.</p>
+</section>
+
+<section class="card">
+ <h2>🔔 Efek Menabung</h2>
+ <label>
+  <input type="checkbox" id="soundToggle" checked style="width:auto">
+  Sound Cling! (Gratis)
+ </label>
+ <br>
+ <label>
+  <input type="checkbox" id="confettiToggle" checked style="width:auto">
+  Confetti (Gratis)
+ </label>
+ <br>
+ <label>
+  <input type="checkbox" id="stickerToggle" checked style="width:auto">
+  Stiker sederhana (Gratis)
+ </label>
+ <button class="secondary" onclick="saveEffects()">Simpan Pengaturan</button>
+</section>
+
+<section class="card">
+ <div id="motivation" class="note">🌱 Mulai menabung hari ini!</div>
+ <button class="secondary" onclick="shareData()">Bagikan Ringkasan</button>
+ <button class="danger" onclick="resetData()">Reset Semua Tabungan</button>
+</section>
+
 </main>
 
+<div id="confetti"></div>
+
 <script>
-const TARGET=1000000;
-const DAILY=10000;
-let saved=new Set(JSON.parse(localStorage.getItem("tabunganDays")||"[]"));
+const KEY="tabunganPelajarV11";
+const OLD_KEY="tabunganDays";
+
+let data;
 
 function money(n){
-return "Rp"+n.toLocaleString("id-ID");
+ return "Rp"+Number(n).toLocaleString("id-ID");
+}
+
+function loadData(){
+ let current=localStorage.getItem(KEY);
+
+ if(current){
+  try{return JSON.parse(current)}catch(e){}
+ }
+
+ let old=[];
+ try{
+  old=JSON.parse(localStorage.getItem(OLD_KEY)||"[]");
+ }catch(e){old=[]}
+
+ let transactions=old.map((day,index)=>({
+  id:index+1,
+  amount:10000,
+  note:"Migrasi tabungan lama - Hari "+day,
+  date:new Date().toISOString()
+ }));
+
+ return {
+  target:1000000,
+  goalName:"Tabungan Saya",
+  profileName:"",
+  transactions:transactions,
+  theme:"green",
+  sound:true,
+  confetti:true,
+  sticker:true
+ };
+}
+
+data=loadData();
+
+function totalMoney(){
+ return data.transactions.reduce((sum,t)=>sum+Number(t.amount),0);
 }
 
 function save(){
-localStorage.setItem("tabunganDays",JSON.stringify([...saved]));
-render();
+ localStorage.setItem(KEY,JSON.stringify(data));
+ render();
 }
 
 function render(){
-let total=saved.size*DAILY;
-let percent=Math.min(100,total/TARGET*100);
+ let total=totalMoney();
+ let percent=data.target>0?total/data.target*100:0;
 
-document.getElementById("total").textContent=money(total);
-document.getElementById("percent").textContent=Math.floor(percent)+"%";
-document.getElementById("bar").style.width=percent+"%";
-document.getElementById("daysCount").textContent=saved.size+" dari 100 hari";
-document.getElementById("remaining").textContent=total>=TARGET?"Target tercapai!":"Kurang "+money(TARGET-total);
+ document.getElementById("total").textContent=money(total);
+ document.getElementById("percent").textContent=Math.floor(percent)+"%";
+ document.getElementById("bar").style.width=Math.min(100,percent)+"%";
+ document.getElementById("progressText").textContent=
+  percent>=100?"Target tercapai!":Math.floor(percent)+"% tercapai";
 
-let box=document.getElementById("days");
-box.innerHTML="";
+ document.getElementById("remaining").textContent=
+  total>=data.target?"Target tercapai!":"Kurang "+money(data.target-total);
 
-for(let i=1;i<=100;i++){
-let label=document.createElement("label");
-label.className="day"+(saved.has(i)?" done":"");
+ document.getElementById("targetLabel").textContent=
+  (data.goalName||"Tabungan Saya")+" - Target: "+money(data.target);
 
-let cb=document.createElement("input");
-cb.type="checkbox";
-cb.checked=saved.has(i);
+ document.getElementById("targetShort").textContent=money(data.target);
+ document.getElementById("transactions").textContent=
+  data.transactions.length+" kali";
 
-cb.onchange=()=>{
-if(cb.checked)saved.add(i);
-else saved.delete(i);
-save();
-};
+ document.getElementById("goalName").value=data.goalName;
+ document.getElementById("targetInput").value=data.target;
+ document.getElementById("profileName").value=data.profileName;
 
-label.appendChild(cb);
-label.appendChild(document.createTextNode(" Hari "+i));
-box.appendChild(label);
+ let history=document.getElementById("history");
+ history.innerHTML="";
+
+ [...data.transactions].reverse().forEach(t=>{
+  let item=document.createElement("div");
+  item.className="history";
+
+  let top=document.createElement("div");
+  top.className="row";
+
+  let amount=document.createElement("b");
+  amount.textContent="+"+money(t.amount);
+
+  let date=document.createElement("span");
+  date.className="label";
+  date.textContent=new Date(t.date).toLocaleDateString("id-ID");
+
+  top.append(amount,date);
+
+  let note=document.createElement("div");
+  note.className="note";
+  note.textContent=t.note||"Setoran tabungan";
+
+  item.append(top,note);
+  history.appendChild(item);
+ });
+
+ document.getElementById("emptyHistory").style.display=
+  data.transactions.length?"none":"block";
+
+ document.getElementById("motivation").textContent=
+  total>=data.target?
+  "🏆 Selamat! Target tabunganmu sudah tercapai!":
+  total>0?
+  "💪 Hebat! Terus konsisten menabung!":
+  "🌱 Mulai menabung hari ini!";
+
+ document.getElementById("themeSelect").value=data.theme;
+ document.getElementById("soundToggle").checked=data.sound;
+ document.getElementById("confettiToggle").checked=data.confetti;
+ document.getElementById("stickerToggle").checked=data.sticker;
+
+ document.body.className=data.theme==="green"?"":data.theme;
 }
 
-let msg=saved.size===100?"🏆 SELAMAT! TARGET SATU JUTA TERCAPAI!":
-saved.size>=75?"🔥 Sedikit lagi! Terus semangat!":
-saved.size>=30?"👏 Hebat! Kamu sudah konsisten!":
-saved.size>0?"💪 Bagus! Pertahankan kebiasaanmu!":
-"🌱 Mulai dari hari pertama. Kamu pasti bisa!";
+function saveTarget(){
+ let name=document.getElementById("goalName").value.trim();
+ let target=Number(document.getElementById("targetInput").value);
 
-document.getElementById("motivation").textContent=msg;
-}
+ if(!target||target<=0){
+  alert("Masukkan target yang benar!");
+  return;
+ }
 
-function nextDay(){
-let i=1;
-while(saved.has(i)&&i<=100)i++;
-if(i>100){
-alert("Target sudah tercapai!");
-return;
-}
-saved.add(i);
-save();
+ data.goalName=name||"Tabungan Saya";
+ data.target=target;
+ save();
+ alert("Target berhasil diperbarui!");
 }
 
-function resetData(){
-if(confirm("Yakin ingin menghapus semua tabungan?")){
-saved.clear();
-save();
+function deposit(){
+ let input=document.getElementById("depositInput");
+ let amount=Number(input.value);
+
+ if(!Number.isSafeInteger(amount)||amount<1000){
+  alert("Minimal setoran adalah Rp1.000!");
+  return;
+ }
+
+ if(!Number.isSafeInteger(totalMoney()+amount)){
+  alert("Nominal terlalu besar!");
+  return;
+ }
+
+ let note=document.getElementById("depositNote").value.trim();
+
+ data.transactions.push({
+  id:Date.now(),
+  amount:amount,
+  note:note||"Setoran tabungan",
+  date:new Date().toISOString()
+ });
+
+ save();
+ input.value="";
+ document.getElementById("depositNote").value="";
+
+ if(data.sound)playCling();
+ if(data.confetti)celebrate();
+
+ if(data.sticker)alert("🌟 Semangat menabung!");
+
 }
+
+function playCling(){
+ try{
+  let audio=new (window.AudioContext||window.webkitAudioContext)();
+  let oscillator=audio.createOscillator();
+  let gain=audio.createGain();
+
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+  oscillator.type="sine";
+  oscillator.frequency.setValueAtTime(880,audio.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(1320,audio.currentTime+.12);
+  gain.gain.setValueAtTime(.18,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.45);
+
+  oscillator.start();
+  oscillator.stop(audio.currentTime+.45);
+ }catch(e){}
+}
+
+function celebrate(){
+ let box=document.getElementById("confetti");
+ box.innerHTML="";
+
+ for(let i=0;i<65;i++){
+  let p=document.createElement("div");
+  p.className="piece";
+  p.style.left=Math.random()*100+"%";
+  p.style.background=
+   ["#27a875","#f5bd42","#ef7292","#62a9e8"][i%4];
+  p.style.animationDelay=Math.random()*.5+"s";
+  box.appendChild(p);
+ }
+ setTimeout(()=>box.innerHTML="",2500);
+}
+
+function changeTheme(){
+ let theme=document.getElementById("themeSelect").value;
+
+ if(theme!=="green"){
+  alert("Tema ini termasuk Premium Rp5.000/bulan. Pembayaran Premium belum tersedia.");
+  document.getElementById("themeSelect").value=data.theme;
+  return;
+ }
+
+ data.theme="green";
+ save();
+}
+
+function premiumInfo(){
+ alert("PREMIUM TABUNGAN PELAJAR\n\nRp5.000 per bulan.\n\nFitur: tema anime, bola, aesthetic, dark mode, ikon aplikasi, foto profil, dan nama tabungan khusus.\n\nPembayaran belum aktif. Jangan melakukan pembayaran melalui aplikasi ini.");
+}
+
+function saveProfile(){
+ data.profileName=document.getElementById("profileName").value.trim();
+ save();
+ alert("Nama berhasil disimpan!");
+}
+
+function saveEffects(){
+ data.sound=document.getElementById("soundToggle").checked;
+ data.confetti=document.getElementById("confettiToggle").checked;
+ data.sticker=document.getElementById("stickerToggle").checked;
+ save();
+ alert("Pengaturan efek berhasil disimpan!");
 }
 
 function shareData(){
-let text="TABUNGAN PELAJAR\n"+
-"Hari terkumpul: "+saved.size+"/100\n"+
-"Total: "+money(saved.size*DAILY)+
-"\nTarget: Rp1.000.000";
+ let total=totalMoney();
+ let text=
+  "TABUNGAN PELAJAR V1.1\n"+
+  "Nama: "+(data.profileName||"Pengguna")+"\n"+
+  "Tujuan: "+data.goalName+"\n"+
+  "Total: "+money(total)+"\n"+
+  "Target: "+money(data.target)+"\n"+
+  "Transaksi: "+data.transactions.length;
 
-if(navigator.share){
-navigator.share({title:"Tabungan Pelajar",text:text});
-}else{
-alert(text);
+ if(navigator.share){
+  navigator.share({title:"Tabungan Pelajar",text:text}).catch(()=>{});
+ }else{
+  alert(text);
+ }
 }
+
+function resetData(){
+ if(confirm("Yakin ingin menghapus seluruh riwayat dan tabungan?")){
+  data.transactions=[];
+  save();
+ }
 }
 
 render();
 </script>
 </body>
-</html>
+  </html>
+  
