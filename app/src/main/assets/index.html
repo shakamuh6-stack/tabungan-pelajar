@@ -72,6 +72,42 @@ body.aesthetic .card{background:#fffaf4}
 body.football{background:#eaf1e8}
 body.anime{background:#f6eefa}
 body.anime .card{background:#fffaff}
+ .modal
+ {
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0009;
+ z-index:1000;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.modal-box{
+ background:white;
+ color:#17251f;
+ width:100%;
+ max-width:400px;
+ padding:20px;
+ border-radius:17px;
+ box-shadow:0 8px 30px #0003;
+}
+.modal-box h2{margin-bottom:10px}
+.modal-box textarea{
+ width:100%;
+ min-height:130px;
+ padding:12px;
+ border:1px solid #dce7df;
+ border-radius:10px;
+ font-family:Arial,sans-serif;
+ font-size:13px;
+ resize:vertical;
+}
+.modal-actions{
+ display:flex;
+ gap:8px;
+}
+.modal-actions button{flex:1}
 </style>
 </head>
 
@@ -186,6 +222,30 @@ body.anime .card{background:#fffaff}
 </section>
 
 </main>
+
+<div id="shareModal" class="modal">
+ <div class="modal-box">
+  <h2>📤 Bagikan Ringkasan</h2>
+  <p class="note">Salin ringkasan tabunganmu untuk dibagikan.</p>
+  <textarea id="shareText" readonly></textarea>
+  <p id="shareStatus" class="note"></p>
+  <div class="modal-actions">
+   <button class="primary" onclick="copySummary()">Salin</button>
+   <button class="danger" onclick="closeShare()">Tutup</button>
+  </div>
+ </div>
+</div>
+
+<div id="resetModal" class="modal">
+ <div class="modal-box">
+  <h2>⚠️ Reset Semua Tabungan?</h2>
+  <p>Seluruh saldo dan riwayat setoran akan dihapus. Target, nama, dan pengaturan aplikasi tetap disimpan.</p>
+  <div class="modal-actions">
+   <button class="danger" onclick="confirmReset()">Ya, Reset</button>
+   <button class="secondary" onclick="closeReset()">Batal</button>
+  </div>
+ </div>
+</div>
 
 <div id="confetti"></div>
 
@@ -425,8 +485,9 @@ function saveEffects(){
  alert("Pengaturan efek berhasil disimpan!");
 }
 
-function shareData(){
+async function shareData(){
  let total=totalMoney();
+
  let text=
   "TABUNGAN PELAJAR V1.1\n"+
   "Nama: "+(data.profileName||"Pengguna")+"\n"+
@@ -435,19 +496,76 @@ function shareData(){
   "Target: "+money(data.target)+"\n"+
   "Transaksi: "+data.transactions.length;
 
+ // Coba fitur berbagi Android terlebih dahulu
  if(navigator.share){
-  navigator.share({title:"Tabungan Pelajar",text:text}).catch(()=>{});
- }else{
-  alert(text);
+  try{
+   await navigator.share({
+    title:"Tabungan Pelajar",
+    text:text
+   });
+   return;
+  }catch(e){
+   // Jika gagal atau tidak tersedia, tampilkan alternatif
+  }
+ }
+
+ // Alternatif yang kompatibel dengan WebView
+ document.getElementById("shareText").value=text;
+ document.getElementById("shareStatus").textContent="";
+ document.getElementById("shareModal").style.display="flex";
+}
+
+async function copySummary(){
+ let text=document.getElementById("shareText").value;
+ let status=document.getElementById("shareStatus");
+
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+  }else{
+   let area=document.getElementById("shareText");
+   area.focus();
+   area.select();
+   area.setSelectionRange(0,area.value.length);
+
+   let copied=document.execCommand("copy");
+
+   if(!copied){
+    status.textContent="Salin otomatis gagal. Tekan lama teks lalu pilih Salin.";
+    return;
+   }
+  }
+
+  status.textContent="Ringkasan berhasil disalin!";
+ }catch(e){
+  status.textContent="Tekan lama teks di atas, lalu pilih Salin.";
  }
 }
 
+function closeShare(){
+ document.getElementById("shareModal").style.display="none";
+   }
+
 function resetData(){
- if(confirm("Yakin ingin menghapus seluruh riwayat dan tabungan?")){
-  data.transactions=[];
-  save();
- }
+ document.getElementById("resetModal").style.display="flex";
 }
+
+function closeReset(){
+ document.getElementById("resetModal").style.display="none";
+}
+
+function confirmReset(){
+ data.transactions=[];
+
+ // Hapus data tabungan lama hasil migrasi
+ localStorage.removeItem(OLD_KEY);
+
+ save();
+
+ closeReset();
+
+ alert("Semua tabungan dan riwayat berhasil direset!");
+ }
 
 render();
 </script>
