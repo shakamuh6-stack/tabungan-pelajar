@@ -4,18 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tabungan Pelajar V1.3</title>
-
-<!-- IKON TABUNGAN PELAJAR -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%23176b52'/%3E%3Ccircle cx='50' cy='50' r='31' fill='none' stroke='%23ffffff' stroke-width='7'/%3E%3Cpath d='M50 24v52M37 38h20a9 9 0 010 18H40' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-
 <meta name="theme-color" content="#176b52">
 <meta name="application-name" content="Tabungan Pelajar">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tabungan Pelajar">
+<title>Tabungan Pelajar V1.4</title>
 
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%23176b52'/%3E%3Ccircle cx='50' cy='50' r='31' fill='%2327a875'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M50 24v52M37 38h20a9 9 0 010 18H40' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%23176b52'/%3E%3Ccircle cx='50' cy='50' r='31' fill='none' stroke='white' stroke-width='7'/%3E%3Cpath d='M50 24v52M37 38h20a9 9 0 010 18H40' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%23176b52'/%3E%3Ccircle cx='50' cy='50' r='31' fill='%2327a875'/%3E%3Cpath d='M50 24v52M37 38h20a9 9 0 010 18H40' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+
 <style>
 *{box-sizing:border-box}
 
@@ -25,8 +23,8 @@ body{
  color:#17251f;
  font-family:Arial,sans-serif;
  min-height:100vh;
- position:relative;
  transition:.3s;
+ position:relative;
 }
 
 body::before{
@@ -36,7 +34,6 @@ body::before{
  z-index:0;
  background-size:cover;
  background-position:center;
- background-repeat:no-repeat;
  opacity:.15;
  pointer-events:none;
 }
@@ -58,17 +55,13 @@ body.dark::before{
  opacity:.2;
 }
 
-header,main{
- position:relative;
- z-index:1;
-}
+header,main{position:relative;z-index:1}
 
 header{
  background:linear-gradient(135deg,#176b52,#24966e);
  color:white;
  padding:25px 20px 40px;
  border-radius:0 0 25px 25px;
- position:relative;
 }
 
 .brand{
@@ -78,19 +71,9 @@ header{
  margin:12px 55px 8px 0;
 }
 
-.app-logo{
- width:58px;
- height:58px;
- flex-shrink:0;
- filter:drop-shadow(0 4px 5px #0002);
-}
+.app-logo{width:58px;height:58px;flex-shrink:0}
 
-.brand h1{
- margin:0;
- font-size:24px;
- line-height:1.2;
-}
-
+.brand h1{margin:0;font-size:24px;line-height:1.2}
 header p{font-size:13px;margin:0}
 
 .settings-top{
@@ -298,10 +281,9 @@ button{
  max-width:400px;
  padding:20px;
  border-radius:17px;
- box-shadow:0 8px 30px #0003;
+ max-height:85vh;
+ overflow-y:auto;
 }
-
-.modal-box h2{margin-bottom:10px}
 
 .modal-box textarea{
  width:100%;
@@ -311,21 +293,159 @@ button{
  border-radius:10px;
  font-family:Arial,sans-serif;
  font-size:13px;
- resize:vertical;
 }
 
-.modal-actions{
- display:flex;
- gap:8px;
-}
-
+.modal-actions{display:flex;gap:8px}
 .modal-actions button{flex:1}
+
+.settings-panel label{font-size:13px}
+
+.settings-panel input[type=checkbox]{
+ width:auto;
+ margin-right:7px;
+}
+
+.calendar-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-bottom:15px;
+}
+
+.calendar-head button{
+ width:40px;
+ margin:0;
+ padding:9px;
+}
+
+.calendar-grid{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:5px;
+ text-align:center;
+}
+
+.calendar-day{
+ min-height:48px;
+ background:#f1f7f3;
+ border-radius:9px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ font-size:12px;
+ position:relative;
+}
+
+.calendar-day small{
+ font-size:9px;
+ margin-top:3px;
+ color:#176b52;
+}
+
+.calendar-day.saved{
+ background:#d9f5e5;
+ color:#176b52;
+ font-weight:bold;
+}
+
+.calendar-day.today{
+ outline:2px solid #24966e;
+}
+
+.calendar-day.empty{
+ background:transparent;
+}
+
+.calendar-week{
+ font-size:10px;
+ color:#718078;
+ padding:6px 0;
+}
+
+.achievement-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.achievement{
+ padding:13px 8px;
+ border-radius:12px;
+ background:#f1f5f2;
+ text-align:center;
+ border:1px solid #e4ece6;
+}
+
+.achievement.unlocked{
+ background:#e1f6e9;
+ border-color:#9ed9b4;
+}
+
+.achievement .emoji{
+ font-size:30px;
+ display:block;
+ margin-bottom:7px;
+}
+
+.achievement b{
+ display:block;
+ font-size:13px;
+}
+
+.achievement small{
+ display:block;
+ margin-top:5px;
+ font-size:10px;
+ color:#718078;
+}
+
+.chart-wrap{
+ position:relative;
+ width:100%;
+ height:220px;
+}
+
+#chart{
+ width:100%;
+ height:100%;
+}
+
+.chart-legend{
+ display:flex;
+ gap:15px;
+ font-size:11px;
+ color:#718078;
+ margin-top:10px;
+}
+
+.legend-dot{
+ display:inline-block;
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ margin-right:4px;
+}
+
+.progress-small{
+ height:8px;
+ background:#e5eee8;
+ border-radius:10px;
+ overflow:hidden;
+ margin:10px 0;
+}
+
+.progress-small div{
+ height:100%;
+ background:#27a875;
+}
 
 #confetti{
  position:fixed;
  inset:0;
  pointer-events:none;
- z-index:99;
+ z-index:999;
  overflow:hidden;
 }
 
@@ -383,6 +503,31 @@ body.dark .back-button{
 
 body.dark .amount{color:#8ce0b4}
 
+body.dark .calendar-day{
+ background:#26382e;
+ color:white;
+}
+
+body.dark .calendar-day.saved{
+ background:#315b43;
+}
+
+body.dark .achievement{
+ background:#26382e;
+ border-color:#405347;
+}
+
+body.dark .achievement.unlocked{
+ background:#315b43;
+}
+
+body.dark .modal-box{
+ background:#1d2b24;
+ color:white;
+}
+
+body.dark .progress-small{background:#405347}
+
 body.aesthetic{background:#f5eee6}
 body.aesthetic .card{background:#fffaf4ed}
 
@@ -395,6 +540,7 @@ body.anime .card{background:#fffaffed}
 @media(max-width:380px){
  .brand h1{font-size:20px}
  .app-logo{width:50px;height:50px}
+ .calendar-day{min-height:40px}
 }
 </style>
 </head>
@@ -403,28 +549,16 @@ body.anime .card{background:#fffaffed}
 
 <header>
  <button class="settings-top" onclick="toggleSettings()">⚙️</button>
- <span class="tag">VERSI 1.3</span>
+ <span class="tag">VERSI 1.4</span>
 
  <div class="brand">
-  <svg class="app-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-   <defs>
-    <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0%" stop-color="#ffffff"/>
-     <stop offset="100%" stop-color="#d9f7e5"/>
-    </linearGradient>
-    <linearGradient id="logoCoin" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0%" stop-color="#35c98a"/>
-     <stop offset="100%" stop-color="#147b57"/>
-    </linearGradient>
-   </defs>
-   <rect x="3" y="3" width="94" height="94" rx="27" fill="url(#logoBg)"/>
-   <circle cx="50" cy="52" r="31" fill="url(#logoCoin)"/>
-   <circle cx="50" cy="52" r="25" fill="none" stroke="#ffffff" stroke-width="2" opacity=".5"/>
-   <path d="M50 31v42M39 40h19a8 8 0 010 16H42" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <svg class="app-logo" viewBox="0 0 100 100">
+   <rect x="3" y="3" width="94" height="94" rx="27" fill="#e8fff0"/>
+   <circle cx="50" cy="52" r="31" fill="#27a875"/>
+   <circle cx="50" cy="52" r="25" fill="none" stroke="white" stroke-width="2"/>
+   <path d="M50 31v42M39 40h19a8 8 0 010 16H42" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
    <path d="M65 17c-1 10-8 16-18 16 1-10 8-16 18-16Z" fill="#a5efbd"/>
-   <path d="M48 31c4-7 9-11 17-14" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
   </svg>
-
   <h1>Tabungan Pelajar</h1>
  </div>
 
@@ -432,6 +566,8 @@ body.anime .card{background:#fffaffed}
 </header>
 
 <main>
+
+<!-- TOTAL TABUNGAN -->
 
 <section class="card">
  <div class="row">
@@ -452,6 +588,8 @@ body.anime .card{background:#fffaffed}
  </div>
 </section>
 
+<!-- STATISTIK -->
+
 <section class="card stats">
  <div class="stat">
   <span class="label">TOTAL SETORAN</span>
@@ -464,18 +602,21 @@ body.anime .card{background:#fffaffed}
  </div>
 </section>
 
+<!-- TARGET TABUNGAN -->
+
 <section class="card">
  <h2>🎯 Atur Target Tabungan</h2>
 
  <label class="label">Nama tabungan</label>
  <input id="goalName" maxlength="40" placeholder="Nama tabungan">
 
- <label class="label">Nominal target (minimal Rp1.000)</label>
+ <label class="label">Nominal target</label>
  <input id="targetInput" type="number" min="1000" placeholder="Contoh: 500000">
 
  <button class="secondary" onclick="saveTarget()">Simpan Target</button>
- <p class="note">Semua fitur gratis. Target bisa diubah kapan saja.</p>
 </section>
+
+<!-- SETORAN -->
 
 <section class="card">
  <h2>💰 Tambah Setoran</h2>
@@ -489,19 +630,88 @@ body.anime .card{background:#fffaffed}
  <button class="primary" onclick="deposit()">+ Simpan Setoran</button>
 </section>
 
+<!-- TARGET HARIAN -->
+
+<section class="card">
+ <h2>🌞 Target Menabung Harian</h2>
+
+ <label class="label">Target nominal per hari</label>
+ <input id="dailyTargetInput" type="number" min="1000" step="1000" placeholder="Contoh: 10000">
+
+ <button class="secondary" onclick="saveDailyTarget()">Simpan Target Harian</button>
+
+ <div class="row">
+  <span class="label">Tabungan hari ini</span>
+  <b id="todayAmount">Rp0</b>
+ </div>
+
+ <div class="progress-small">
+  <div id="dailyBar" style="width:0%"></div>
+ </div>
+
+ <p class="note" id="dailyMessage">Mulai menabung hari ini!</p>
+</section>
+
+<!-- KALENDER -->
+
+<section class="card">
+ <h2>📅 Kalender Menabung</h2>
+
+ <div class="calendar-head">
+  <button class="secondary" onclick="changeMonth(-1)">❮</button>
+  <b id="calendarTitle">Bulan</b>
+  <button class="secondary" onclick="changeMonth(1)">❯</button>
+ </div>
+
+ <div class="calendar-grid" id="calendar">
+ </div>
+
+ <p class="note" id="calendarSummary"></p>
+</section>
+
+<!-- GRAFIK -->
+
+<section class="card">
+ <h2>📊 Grafik Perkembangan</h2>
+ <p class="note">Perkembangan total tabungan selama 7 hari terakhir.</p>
+
+ <div class="chart-wrap">
+  <canvas id="chart"></canvas>
+ </div>
+
+ <div class="chart-legend">
+  <span><i class="legend-dot" style="background:#27a875"></i>Total tabungan</span>
+ </div>
+</section>
+
+<!-- PRESTASI -->
+
+<section class="card">
+ <h2>🏆 Prestasi dan Lencana</h2>
+ <p class="note" id="achievementCount">0 prestasi terbuka</p>
+
+ <div class="achievement-grid" id="achievements"></div>
+</section>
+
+<!-- RIWAYAT -->
+
 <section class="card">
  <h2>📜 Riwayat Tabungan</h2>
  <div id="history"></div>
  <p class="note" id="emptyHistory">Belum ada transaksi.</p>
 </section>
 
+<!-- PENGATURAN -->
+
 <section class="card settings-card" id="settingsCard">
+
  <div class="row">
   <h2>⚙️ Pengaturan</h2>
   <button style="width:42px;margin:0" class="danger" onclick="toggleSettings()">✕</button>
  </div>
 
  <div class="settings-grid">
+
   <button class="settings-button" onclick="openSettings('themePanel')">
    <span>🎨</span>Tema Aplikasi
   </button>
@@ -514,15 +724,22 @@ body.anime .card{background:#fffaffed}
    <span>🔔</span>Efek Menabung
   </button>
 
+  <button class="settings-button" onclick="openSettings('backupPanel')">
+   <span>💾</span>Backup Data
+  </button>
+
   <button class="settings-button" onclick="openSettings('aboutPanel')">
    <span>ℹ️</span>Tentang Aplikasi
   </button>
+
  </div>
+
+ <!-- TEMA -->
 
  <div class="settings-panel" id="themePanel">
   <h2>🎨 Tema Aplikasi</h2>
 
-  <label class="label">Pilih tema (SEMUA GRATIS)</label>
+  <label class="label">Pilih tema</label>
   <select id="themeSelect" onchange="changeTheme()">
    <option value="green">Hijau</option>
    <option value="anime">Anime</option>
@@ -537,6 +754,8 @@ body.anime .card{background:#fffaffed}
   <button class="back-button" onclick="closeSettingsPanel()">Kembali</button>
  </div>
 
+ <!-- PROFIL -->
+
  <div class="settings-panel" id="profilePanel">
   <h2>👤 Profil Tabungan</h2>
 
@@ -547,25 +766,27 @@ body.anime .card{background:#fffaffed}
   <button class="back-button" onclick="closeSettingsPanel()">Kembali</button>
  </div>
 
+ <!-- EFEK -->
+
  <div class="settings-panel" id="effectsPanel">
   <h2>🔔 Efek Menabung</h2>
 
   <label>
-   <input type="checkbox" id="soundToggle" style="width:auto">
+   <input type="checkbox" id="soundToggle">
    Sound Cling!
   </label>
 
   <br>
 
   <label>
-   <input type="checkbox" id="confettiToggle" style="width:auto">
+   <input type="checkbox" id="confettiToggle">
    Confetti
   </label>
 
   <br>
 
   <label>
-   <input type="checkbox" id="stickerToggle" style="width:auto">
+   <input type="checkbox" id="stickerToggle">
    Stiker sederhana
   </label>
 
@@ -573,26 +794,57 @@ body.anime .card{background:#fffaffed}
   <button class="back-button" onclick="closeSettingsPanel()">Kembali</button>
  </div>
 
- <div class="settings-panel" id="aboutPanel">
-  <div style="text-align:center;padding:12px 0">
-   <svg viewBox="0 0 100 100" width="85" height="85" xmlns="http://www.w3.org/2000/svg">
-    <rect x="3" y="3" width="94" height="94" rx="27" fill="#176b52"/>
-    <circle cx="50" cy="52" r="31" fill="#27a875"/>
-    <circle cx="50" cy="52" r="25" fill="none" stroke="#ffffff" stroke-width="2" opacity=".5"/>
-    <path d="M50 31v42M39 40h19a8 8 0 010 16H42" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
-    <path d="M65 17c-1 10-8 16-18 16 1-10 8-16 18-16Z" fill="#a5efbd"/>
-   </svg>
-  </div>
-  <h2 style="text-align:center">Tabungan Pelajar</h2>
-  <p class="note" style="text-align:center">
-   Versi 1.3<br>
-   Aplikasi pencatat tabungan sederhana untuk pelajar.<br><br>
-   Semua fitur tersedia secara gratis.<br>
-   Data disimpan di perangkat kamu.
+ <!-- BACKUP -->
+
+ <div class="settings-panel" id="backupPanel">
+  <h2>💾 Backup dan Restore</h2>
+
+  <p class="note">
+   Simpan seluruh data tabungan ke file JSON agar data tidak hilang ketika berganti perangkat.
   </p>
+
+  <button class="primary" onclick="backupData()">⬇️ Backup Data</button>
+
+  <p class="note">
+   Untuk mengembalikan data, pilih file backup JSON yang sebelumnya kamu simpan.
+  </p>
+
+  <input type="file" id="restoreFile" accept=".json,application/json">
+
+  <button class="secondary" onclick="restoreData()">⬆️ Restore Data</button>
+
+  <p class="note" id="backupStatus"></p>
+
   <button class="back-button" onclick="closeSettingsPanel()">Kembali</button>
  </div>
+
+ <!-- TENTANG -->
+
+ <div class="settings-panel" id="aboutPanel">
+  <div style="text-align:center;padding:12px 0">
+   <svg viewBox="0 0 100 100" width="85" height="85">
+    <rect x="3" y="3" width="94" height="94" rx="27" fill="#176b52"/>
+    <circle cx="50" cy="52" r="31" fill="#27a875"/>
+    <circle cx="50" cy="52" r="25" fill="none" stroke="white" stroke-width="2"/>
+    <path d="M50 31v42M39 40h19a8 8 0 010 16H42" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+   </svg>
+  </div>
+
+  <h2 style="text-align:center">Tabungan Pelajar</h2>
+
+  <p class="note" style="text-align:center">
+   Versi 1.4<br>
+   Aplikasi pencatat tabungan sederhana untuk pelajar.<br><br>
+   Kalender menabung, prestasi, grafik, target harian, dan backup data.<br><br>
+   Semua fitur gratis.
+  </p>
+
+  <button class="back-button" onclick="closeSettingsPanel()">Kembali</button>
+ </div>
+
 </section>
+
+<!-- BAGIKAN DAN RESET -->
 
 <section class="card">
  <div id="motivation" class="note">🌱 Mulai menabung hari ini!</div>
@@ -602,6 +854,8 @@ body.anime .card{background:#fffaffed}
 </section>
 
 </main>
+
+<!-- MODAL BAGIKAN -->
 
 <div id="shareModal" class="modal">
  <div class="modal-box">
@@ -615,6 +869,8 @@ body.anime .card{background:#fffaffed}
   </div>
  </div>
 </div>
+
+<!-- MODAL RESET -->
 
 <div id="resetModal" class="modal">
  <div class="modal-box">
@@ -631,6 +887,12 @@ body.anime .card{background:#fffaffed}
 <div id="confetti"></div>
 
 <script>
+"use strict";
+
+/* ==================================
+   PENYIMPANAN DATA
+================================== */
+
 const KEY="tabunganPelajarV11";
 const OLD_KEY="tabunganDays";
 
@@ -653,21 +915,27 @@ const themeDescriptions={
 function loadData(){
  try{
   let current=JSON.parse(localStorage.getItem(KEY));
+
   if(current && Array.isArray(current.transactions)){
    return {
     target:Math.max(1000,Number(current.target)||1000),
     goalName:current.goalName||"Tabungan Saya",
     profileName:current.profileName||"",
-    transactions:current.transactions,
+    transactions:current.transactions.filter(t=>
+     t && Number.isSafeInteger(Number(t.amount)) &&
+     Number(t.amount)>=1000
+    ),
     theme:themeImages[current.theme]?current.theme:"green",
     sound:current.sound!==false,
     confetti:current.confetti!==false,
-    sticker:current.sticker!==false
+    sticker:current.sticker!==false,
+    dailyTarget:Math.max(0,Number(current.dailyTarget)||0)
    };
   }
  }catch(e){}
 
  let old=[];
+
  try{
   old=JSON.parse(localStorage.getItem(OLD_KEY)||"[]");
  }catch(e){}
@@ -685,7 +953,8 @@ function loadData(){
   theme:"green",
   sound:true,
   confetti:true,
-  sticker:true
+  sticker:true,
+  dailyTarget:0
  };
 }
 
@@ -700,11 +969,49 @@ function totalMoney(){
 }
 
 function save(){
- localStorage.setItem(KEY,JSON.stringify(data));
- render();
+ try{
+  localStorage.setItem(KEY,JSON.stringify(data));
+  render();
+ }catch(e){
+  alert("Penyimpanan penuh atau tidak tersedia. Silakan buat backup data.");
+ }
 }
 
-/* PENGATURAN */
+/* ==================================
+   TANGGAL
+================================== */
+
+function dateKey(date){
+ let d=new Date(date);
+ let y=d.getFullYear();
+ let m=String(d.getMonth()+1).padStart(2,"0");
+ let day=String(d.getDate()).padStart(2,"0");
+ return y+"-"+m+"-"+day;
+}
+
+function parseKey(key){
+ let parts=key.split("-").map(Number);
+ return new Date(parts[0],parts[1]-1,parts[2]);
+}
+
+function getDailyTotals(){
+ let result={};
+
+ data.transactions.forEach(t=>{
+  let key=dateKey(t.date);
+  result[key]=(result[key]||0)+Number(t.amount);
+ });
+
+ return result;
+}
+
+function getTodayTotal(){
+ return getDailyTotals()[dateKey(new Date())]||0;
+}
+
+/* ==================================
+   PENGATURAN
+================================== */
 
 function toggleSettings(){
  document.getElementById("settingsCard").classList.toggle("active");
@@ -714,6 +1021,7 @@ function openSettings(id){
  document.querySelectorAll(".settings-panel").forEach(p=>{
   p.classList.remove("active");
  });
+
  document.getElementById(id).classList.add("active");
 }
 
@@ -723,13 +1031,15 @@ function closeSettingsPanel(){
  });
 }
 
-/* TEMA */
+/* ==================================
+   TEMA
+================================== */
 
 function updateThemePreview(){
  let theme=data.theme;
- let preview=document.getElementById("themePreview");
 
- preview.style.backgroundImage="url('"+themeImages[theme]+"')";
+ document.getElementById("themePreview").style.backgroundImage=
+  "url('"+themeImages[theme]+"')";
 
  document.getElementById("themeDescription").textContent=
   themeDescriptions[theme];
@@ -740,80 +1050,23 @@ function changeTheme(){
  save();
 }
 
-function render(){
- let total=totalMoney();
- let percent=total/data.target*100;
-
- document.getElementById("total").textContent=money(total);
- document.getElementById("percent").textContent=Math.floor(percent)+"%";
-
- document.getElementById("bar").style.width=Math.min(100,percent)+"%";
-
- document.getElementById("progressText").textContent=
-  percent>=100?"Target tercapai!":Math.floor(percent)+"% tercapai";
-
- document.getElementById("remaining").textContent=
-  total>=data.target?"Target tercapai!":"Kurang "+money(data.target-total);
-
- document.getElementById("targetLabel").textContent=
-  data.goalName+" - Target: "+money(data.target);
-
- document.getElementById("targetShort").textContent=money(data.target);
- document.getElementById("transactions").textContent=
-  data.transactions.length+" kali";
-
- document.getElementById("goalName").value=data.goalName;
- document.getElementById("targetInput").value=data.target;
- document.getElementById("profileName").value=data.profileName;
-
- let history=document.getElementById("history");
- history.innerHTML="";
-
- [...data.transactions].reverse().forEach(t=>{
-  let item=document.createElement("div");
-  item.className="history";
-
-  let top=document.createElement("div");
-  top.className="row";
-
-  let amount=document.createElement("b");
-  amount.textContent="+"+money(t.amount);
-
-  let date=document.createElement("span");
-  date.className="label";
-  date.textContent=new Date(t.date).toLocaleDateString("id-ID");
-
-  top.append(amount,date);
-
-  let note=document.createElement("div");
-  note.className="note";
-  note.textContent=t.note||"Setoran tabungan";
-
-  item.append(top,note);
-  history.appendChild(item);
- });
-
- document.getElementById("emptyHistory").style.display=
-  data.transactions.length?"none":"block";
-
- document.getElementById("motivation").textContent=
-  total>=data.target?
-  "🏆 Selamat! Target tabunganmu sudah tercapai!":
-  total>0?
-  "💪 Hebat! Terus konsisten menabung!":
-  "🌱 Mulai menabung hari ini!";
-
- document.getElementById("themeSelect").value=data.theme;
- document.getElementById("soundToggle").checked=data.sound;
- document.getElementById("confettiToggle").checked=data.confetti;
- document.getElementById("stickerToggle").checked=data.sticker;
-
- document.body.className=data.theme;
-
- updateThemePreview();
+function saveProfile(){
+ data.profileName=document.getElementById("profileName").value.trim();
+ save();
+ alert("Nama berhasil disimpan!");
 }
 
-/* TARGET */
+function saveEffects(){
+ data.sound=document.getElementById("soundToggle").checked;
+ data.confetti=document.getElementById("confettiToggle").checked;
+ data.sticker=document.getElementById("stickerToggle").checked;
+ save();
+ alert("Pengaturan efek berhasil disimpan!");
+}
+
+/* ==================================
+   TARGET
+================================== */
 
 function saveTarget(){
  let name=document.getElementById("goalName").value.trim();
@@ -831,7 +1084,52 @@ function saveTarget(){
  alert("Target berhasil diperbarui!");
 }
 
-/* SETORAN */
+/* ==================================
+   TARGET HARIAN
+================================== */
+
+function saveDailyTarget(){
+ let target=Number(document.getElementById("dailyTargetInput").value);
+
+ if(!Number.isSafeInteger(target)||target<1000){
+  alert("Target harian minimal Rp1.000!");
+  return;
+ }
+
+ data.dailyTarget=target;
+ save();
+
+ alert("Target harian berhasil disimpan!");
+}
+
+function renderDailyTarget(){
+ let today=getTodayTotal();
+ let target=data.dailyTarget;
+
+ document.getElementById("dailyTargetInput").value=target||"";
+ document.getElementById("todayAmount").textContent=money(today);
+
+ let percent=target>0?today/target*100:0;
+
+ document.getElementById("dailyBar").style.width=
+  Math.min(100,percent)+"%";
+
+ let message="Atur target harianmu dan mulai menabung!";
+
+ if(target>0){
+  if(today>=target){
+   message="🏆 Hebat! Target harian berhasil tercapai!";
+  }else{
+   message="Kurang "+money(target-today)+" untuk mencapai target hari ini.";
+  }
+ }
+
+ document.getElementById("dailyMessage").textContent=message;
+}
+
+/* ==================================
+   SETORAN
+================================== */
 
 function deposit(){
  let input=document.getElementById("depositInput");
@@ -863,10 +1161,13 @@ function deposit(){
 
  if(data.sound)playCling();
  if(data.confetti)celebrate();
+
  if(data.sticker)alert("🌟 Semangat menabung!");
 }
 
-/* SUARA */
+/* ==================================
+   SUARA
+================================== */
 
 function playCling(){
  try{
@@ -889,7 +1190,9 @@ function playCling(){
  }catch(e){}
 }
 
-/* CONFETTI */
+/* ==================================
+   CONFETTI
+================================== */
 
 function celebrate(){
  let box=document.getElementById("confetti");
@@ -897,48 +1200,534 @@ function celebrate(){
 
  for(let i=0;i<65;i++){
   let p=document.createElement("div");
+
   p.className="piece";
   p.style.left=Math.random()*100+"%";
   p.style.background=["#27a875","#f5bd42","#ef7292","#62a9e8"][i%4];
   p.style.animationDelay=Math.random()*.5+"s";
+
   box.appendChild(p);
  }
 
  setTimeout(()=>box.innerHTML="",2500);
 }
 
-/* PROFIL */
+/* ==================================
+   KALENDER MENABUNG
+================================== */
 
-function saveProfile(){
- data.profileName=document.getElementById("profileName").value.trim();
- save();
- alert("Nama berhasil disimpan!");
+let calendarDate=new Date();
+calendarDate.setDate(1);
+
+function changeMonth(amount){
+ calendarDate.setMonth(calendarDate.getMonth()+amount);
+ renderCalendar();
 }
 
-/* EFEK */
+function renderCalendar(){
+ let year=calendarDate.getFullYear();
+ let month=calendarDate.getMonth();
 
-function saveEffects(){
- data.sound=document.getElementById("soundToggle").checked;
- data.confetti=document.getElementById("confettiToggle").checked;
- data.sticker=document.getElementById("stickerToggle").checked;
- save();
- alert("Pengaturan efek berhasil disimpan!");
+ let firstDay=new Date(year,month,1).getDay();
+ let days=new Date(year,month+1,0).getDate();
+
+ let names=[
+  "Januari","Februari","Maret","April","Mei","Juni",
+  "Juli","Agustus","September","Oktober","November","Desember"
+ ];
+
+ document.getElementById("calendarTitle").textContent=
+  names[month]+" "+year;
+
+ let box=document.getElementById("calendar");
+ box.innerHTML="";
+
+ ["Min","Sen","Sel","Rab","Kam","Jum","Sab"].forEach(name=>{
+  let el=document.createElement("div");
+  el.className="calendar-week";
+  el.textContent=name;
+  box.appendChild(el);
+ });
+
+ for(let i=0;i<firstDay;i++){
+  let empty=document.createElement("div");
+  empty.className="calendar-day empty";
+  box.appendChild(empty);
+ }
+
+ let totals=getDailyTotals();
+ let today=dateKey(new Date());
+ let activeDays=0;
+
+ for(let day=1;day<=days;day++){
+  let date=new Date(year,month,day);
+  let key=dateKey(date);
+  let amount=totals[key]||0;
+
+  let cell=document.createElement("div");
+  cell.className="calendar-day";
+
+  if(amount>0){
+   cell.classList.add("saved");
+   activeDays++;
+  }
+
+  if(key===today){
+   cell.classList.add("today");
+  }
+
+  let number=document.createElement("span");
+  number.textContent=day;
+  cell.appendChild(number);
+
+  if(amount>0){
+   let small=document.createElement("small");
+   small.textContent="✓";
+   cell.appendChild(small);
+  }
+
+  cell.title=amount>0?
+   "Menabung "+money(amount):
+   "Belum ada setoran";
+
+  box.appendChild(cell);
+ }
+
+ document.getElementById("calendarSummary").textContent=
+  activeDays+" hari menabung pada bulan ini.";
 }
 
-/* BAGIKAN */
+/* ==================================
+   PRESTASI DAN LENCANA
+================================== */
+
+const achievementList=[
+ {
+  id:"first",
+  emoji:"🌱",
+  name:"Awal Perjalanan",
+  description:"Melakukan setoran pertama",
+  check:()=>data.transactions.length>=1
+ },
+ {
+  id:"five",
+  emoji:"⭐",
+  name:"Rajin Menabung",
+  description:"Melakukan 5 transaksi",
+  check:()=>data.transactions.length>=5
+ },
+ {
+  id:"ten",
+  emoji:"🥉",
+  name:"Penabung Aktif",
+  description:"Melakukan 10 transaksi",
+  check:()=>data.transactions.length>=10
+ },
+ {
+  id:"twentyfive",
+  emoji:"🥈",
+  name:"Konsisten",
+  description:"Melakukan 25 transaksi",
+  check:()=>data.transactions.length>=25
+ },
+ {
+  id:"fifty",
+  emoji:"🥇",
+  name:"Master Menabung",
+  description:"Melakukan 50 transaksi",
+  check:()=>data.transactions.length>=50
+ },
+ {
+  id:"hundred",
+  emoji:"💎",
+  name:"Seratus Ribu",
+  description:"Saldo mencapai Rp100.000",
+  check:()=>totalMoney()>=100000
+ },
+ {
+  id:"million",
+  emoji:"💰",
+  name:"Jutawan Cilik",
+  description:"Saldo mencapai Rp1.000.000",
+  check:()=>totalMoney()>=1000000
+ },
+ {
+  id:"goal",
+  emoji:"🏆",
+  name:"Target Tercapai",
+  description:"Mencapai target tabungan",
+  check:()=>totalMoney()>=data.target
+ },
+ {
+  id:"daily",
+  emoji:"🔥",
+  name:"Target Harian",
+  description:"Mencapai target harian",
+  check:()=>data.dailyTarget>0&&getTodayTotal()>=data.dailyTarget
+ },
+ {
+  id:"fiveDays",
+  emoji:"📅",
+  name:"Lima Hari Menabung",
+  description:"Menabung pada 5 hari berbeda",
+  check:()=>Object.keys(getDailyTotals()).length>=5
+ }
+];
+
+function renderAchievements(){
+ let box=document.getElementById("achievements");
+ box.innerHTML="";
+
+ let unlocked=0;
+
+ achievementList.forEach(a=>{
+  let active=a.check();
+
+  if(active)unlocked++;
+
+  let item=document.createElement("div");
+  item.className="achievement"+(active?" unlocked":"");
+
+  let emoji=document.createElement("span");
+  emoji.className="emoji";
+  emoji.textContent=active?a.emoji:"🔒";
+
+  let name=document.createElement("b");
+  name.textContent=a.name;
+
+  let description=document.createElement("small");
+  description.textContent=active?
+   "Berhasil dibuka!":
+   a.description;
+
+  item.append(emoji,name,description);
+  box.appendChild(item);
+ });
+
+ document.getElementById("achievementCount").textContent=
+  unlocked+" dari "+achievementList.length+" prestasi terbuka.";
+}
+
+/* ==================================
+   GRAFIK
+================================== */
+
+function renderChart(){
+ let canvas=document.getElementById("chart");
+ let ctx=canvas.getContext("2d");
+
+ let rect=canvas.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+
+ let ratio=window.devicePixelRatio||1;
+
+ canvas.width=rect.width*ratio;
+ canvas.height=rect.height*ratio;
+
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+
+ let width=rect.width;
+ let height=rect.height;
+
+ ctx.clearRect(0,0,width,height);
+
+ let totals=getDailyTotals();
+ let dates=[];
+
+ for(let i=6;i>=0;i--){
+  let d=new Date();
+  d.setDate(d.getDate()-i);
+  dates.push(dateKey(d));
+ }
+
+ let values=dates.map(key=>totals[key]||0);
+ let cumulative=0;
+
+ let points=values.map(v=>{
+  cumulative+=v;
+  return cumulative;
+ });
+
+ let max=Math.max(...points,1000);
+ let padding={left:12,right:12,top:18,bottom:30};
+
+ let chartWidth=width-padding.left-padding.right;
+ let chartHeight=height-padding.top-padding.bottom;
+
+ ctx.strokeStyle=getComputedStyle(document.body).color;
+ ctx.globalAlpha=.13;
+ ctx.lineWidth=1;
+
+ for(let i=0;i<4;i++){
+  let y=padding.top+i*chartHeight/3;
+  ctx.beginPath();
+  ctx.moveTo(padding.left,y);
+  ctx.lineTo(width-padding.right,y);
+  ctx.stroke();
+ }
+
+ ctx.globalAlpha=1;
+
+ let coordinates=points.map((value,index)=>({
+  x:padding.left+(index/6)*chartWidth,
+  y:padding.top+chartHeight-(value/max)*chartHeight
+ }));
+
+ ctx.beginPath();
+
+ coordinates.forEach((p,i)=>{
+  if(i===0)ctx.moveTo(p.x,p.y);
+  else ctx.lineTo(p.x,p.y);
+ });
+
+ ctx.strokeStyle="#27a875";
+ ctx.lineWidth=3;
+ ctx.lineJoin="round";
+ ctx.stroke();
+
+ coordinates.forEach(p=>{
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,4,0,Math.PI*2);
+  ctx.fillStyle="#27a875";
+  ctx.fill();
+ });
+
+ let labels=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+
+ dates.forEach((key,i)=>{
+  let day=parseKey(key).getDay();
+  let p=coordinates[i];
+
+  ctx.fillStyle=getComputedStyle(document.body).color;
+  ctx.font="10px Arial";
+  ctx.textAlign="center";
+  ctx.fillText(labels[day],p.x,height-9);
+ });
+}
+
+/* ==================================
+   RIWAYAT
+================================== */
+
+function renderHistory(){
+ let history=document.getElementById("history");
+ history.innerHTML="";
+
+ [...data.transactions].reverse().forEach(t=>{
+  let item=document.createElement("div");
+  item.className="history";
+
+  let top=document.createElement("div");
+  top.className="row";
+
+  let amount=document.createElement("b");
+  amount.textContent="+"+money(t.amount);
+
+  let date=document.createElement("span");
+  date.className="label";
+
+  let parsed=new Date(t.date);
+  date.textContent=isNaN(parsed.getTime())?
+   "-":parsed.toLocaleDateString("id-ID");
+
+  top.append(amount,date);
+
+  let note=document.createElement("div");
+  note.className="note";
+  note.textContent=t.note||"Setoran tabungan";
+
+  item.append(top,note);
+  history.appendChild(item);
+ });
+
+ document.getElementById("emptyHistory").style.display=
+  data.transactions.length?"none":"block";
+}
+
+/* ==================================
+   TAMPILAN UTAMA
+================================== */
+
+function render(){
+ let total=totalMoney();
+ let percent=total/data.target*100;
+
+ document.getElementById("total").textContent=money(total);
+
+ document.getElementById("percent").textContent=
+  Math.floor(percent)+"%";
+
+ document.getElementById("bar").style.width=
+  Math.min(100,percent)+"%";
+
+ document.getElementById("progressText").textContent=
+  percent>=100?"Target tercapai!":Math.floor(percent)+"% tercapai";
+
+ document.getElementById("remaining").textContent=
+  total>=data.target?
+  "Target tercapai!":
+  "Kurang "+money(data.target-total);
+
+ document.getElementById("targetLabel").textContent=
+  data.goalName+" - Target: "+money(data.target);
+
+ document.getElementById("targetShort").textContent=money(data.target);
+
+ document.getElementById("transactions").textContent=
+  data.transactions.length+" kali";
+
+ document.getElementById("goalName").value=data.goalName;
+ document.getElementById("targetInput").value=data.target;
+ document.getElementById("profileName").value=data.profileName;
+
+ document.getElementById("themeSelect").value=data.theme;
+ document.getElementById("soundToggle").checked=data.sound;
+ document.getElementById("confettiToggle").checked=data.confetti;
+ document.getElementById("stickerToggle").checked=data.sticker;
+
+ document.body.className=data.theme;
+
+ document.getElementById("motivation").textContent=
+  total>=data.target?
+  "🏆 Selamat! Target tabunganmu sudah tercapai!":
+  total>0?
+  "💪 Hebat! Terus konsisten menabung!":
+  "🌱 Mulai menabung hari ini!";
+
+ updateThemePreview();
+ renderHistory();
+ renderDailyTarget();
+ renderCalendar();
+ renderAchievements();
+ renderChart();
+}
+
+/* ==================================
+   BACKUP DATA
+================================== */
+
+function backupData(){
+ try{
+  let backup={
+   app:"Tabungan Pelajar",
+   version:"1.4",
+   backupDate:new Date().toISOString(),
+   data:data
+  };
+
+  let blob=new Blob(
+   [JSON.stringify(backup,null,2)],
+   {type:"application/json"}
+  );
+
+  let url=URL.createObjectURL(blob);
+  let link=document.createElement("a");
+
+  link.href=url;
+  link.download="backup-tabungan-pelajar.json";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+  document.getElementById("backupStatus").textContent=
+   "Backup berhasil dibuat!";
+ }catch(e){
+  alert("Gagal membuat backup.");
+ }
+}
+
+/* ==================================
+   RESTORE DATA
+================================== */
+
+function restoreData(){
+ let file=document.getElementById("restoreFile").files[0];
+
+ if(!file){
+  alert("Pilih file backup terlebih dahulu!");
+  return;
+ }
+
+ let reader=new FileReader();
+
+ reader.onload=function(event){
+  try{
+   let backup=JSON.parse(event.target.result);
+
+   let restored=backup.data;
+
+   if(
+    backup.app!=="Tabungan Pelajar"||
+    !restored||
+    !Array.isArray(restored.transactions)
+   ){
+    throw new Error("File tidak valid");
+   }
+
+   if(!confirm(
+    "Restore akan mengganti data tabungan saat ini dengan data backup. Lanjutkan?"
+   )){
+    return;
+   }
+
+   let validTransactions=restored.transactions.filter(t=>
+    t &&
+    Number.isSafeInteger(Number(t.amount)) &&
+    Number(t.amount)>=1000 &&
+    t.date &&
+    !isNaN(new Date(t.date).getTime())
+   );
+
+   data={
+    target:Math.max(1000,Number(restored.target)||1000),
+    goalName:String(restored.goalName||"Tabungan Saya"),
+    profileName:String(restored.profileName||""),
+    transactions:validTransactions,
+    theme:themeImages[restored.theme]?restored.theme:"green",
+    sound:restored.sound!==false,
+    confetti:restored.confetti!==false,
+    sticker:restored.sticker!==false,
+    dailyTarget:Math.max(0,Number(restored.dailyTarget)||0)
+   };
+
+   save();
+
+   document.getElementById("backupStatus").textContent=
+    "Restore berhasil!";
+
+   alert("Data berhasil dipulihkan!");
+
+  }catch(e){
+   alert("File backup tidak valid atau rusak.");
+  }
+ };
+
+ reader.readAsText(file);
+}
+
+/* ==================================
+   BAGIKAN RINGKASAN
+================================== */
 
 async function shareData(){
  let text=
-  "TABUNGAN PELAJAR V1.3\n"+
+  "TABUNGAN PELAJAR V1.4\n"+
   "Nama: "+(data.profileName||"Pengguna")+"\n"+
   "Tujuan: "+data.goalName+"\n"+
   "Total: "+money(totalMoney())+"\n"+
   "Target: "+money(data.target)+"\n"+
+  "Target Harian: "+money(data.dailyTarget)+"\n"+
   "Transaksi: "+data.transactions.length;
 
  if(navigator.share){
   try{
-   await navigator.share({title:"Tabungan Pelajar",text:text});
+   await navigator.share({
+    title:"Tabungan Pelajar",
+    text:text
+   });
    return;
   }catch(e){}
  }
@@ -953,16 +1742,19 @@ async function copySummary(){
  let status=document.getElementById("shareStatus");
 
  try{
-  if(navigator.clipboard && window.isSecureContext){
+  if(navigator.clipboard&&window.isSecureContext){
    await navigator.clipboard.writeText(area.value);
   }else{
    area.focus();
    area.select();
+
    if(!document.execCommand("copy")){
     throw new Error("Copy gagal");
    }
   }
+
   status.textContent="Ringkasan berhasil disalin!";
+
  }catch(e){
   status.textContent="Tekan lama teks di atas lalu pilih Salin.";
  }
@@ -972,7 +1764,9 @@ function closeShare(){
  document.getElementById("shareModal").style.display="none";
 }
 
-/* RESET */
+/* ==================================
+   RESET
+================================== */
 
 function resetData(){
  document.getElementById("resetModal").style.display="flex";
@@ -984,14 +1778,23 @@ function closeReset(){
 
 function confirmReset(){
  data.transactions=[];
+
  localStorage.removeItem(OLD_KEY);
+
  save();
  closeReset();
+
  alert("Semua tabungan berhasil direset!");
 }
 
-render();
-</script>
+/* ==================================
+   INISIALISASI
+================================== */
 
+render();
+
+window.addEventListener("resize",renderChart);
+
+</script>
 </body>
 </html>
