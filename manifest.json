@@ -1,11 +1,11 @@
 
 {
-  "id": "./app/",
+  "id": "./",
   "name": "Tabungan Pelajar",
   "short_name": "Tabungan",
   "description": "Aplikasi pencatat tabungan pelajar",
-  "start_url": "./app/",
-  "scope": "./app/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f3f7f5",
   "theme_color": "#176b52",
