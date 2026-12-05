@@ -496,16 +496,7 @@ document.getElementById("navSavings")?.classList.add("active");
 document.getElementById("navWallet")?.classList.remove("active");
 window.addEventListener("resize",renderChart);
 </script>
- <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", {
-      updateViaCache: "none"
-    })
-    .then(registration => registration.update())
-    .then(() => console.log("Service Worker V2.0 aktif"))
-    .catch(error => console.error("Service Worker gagal:", error));
-  });
+ 
 }
  </script>
 </body>
