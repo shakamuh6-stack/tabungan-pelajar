@@ -61,6 +61,19 @@ a{color:#176b52}
 </div>
 
 <div class="section">Menu Transaksi</div>
+ 
+<div class="card" style="text-align:center">
+  <div style="font-size:28px">▦</div>
+  <b>QR Code Akun Saya</b>
+  <p class="note">Tampilkan QR akun demo untuk identifikasi pengguna.</p>
+  <button class="primary" onclick="showQR()">Tampilkan QR Saya</button>
+  <div id="qrArea" class="hidden" style="margin-top:15px">
+    <div id="qrCode" style="display:inline-block;background:white;padding:12px;border:1px solid #ddd"></div>
+    <p id="qrName" class="note"></p>
+    <button class="secondary" onclick="downloadQR()">Unduh QR</button>
+  </div>
+</div>
+ 
 <div class="actions">
 <button class="action" onclick="show('deposit')"><span>＋</span>Tambah</button>
 <button class="action" onclick="show('withdraw')"><span>↗</span>Tarik</button>
@@ -114,7 +127,7 @@ a{color:#176b52}
 </div>
 
 <footer>Tabungan Pelajar V2.0 · Mode Simulasi</footer>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const KEY="tabunganPelajarV2Demo";
 let data;
@@ -291,6 +304,52 @@ function loadProfile(){
  document.getElementById("profileName").textContent=name;
  document.getElementById("profileAvatar").textContent=name.charAt(0).toUpperCase();
 }
+ 
+function showQR(){
+ const area=document.getElementById("qrArea");
+ const target=document.getElementById("qrCode");
+ const accountName=data.current;
+ const profileName=localStorage.getItem("tpV2ProfileName")||"Shaka";
+
+ if(typeof QRCode==="undefined"){
+  alert("QR Code belum bisa dimuat. Periksa koneksi internet.");
+  return;
+ }
+
+ target.innerHTML="";
+ new QRCode(target,{
+  text:"TABUNGAN-PELAJAR-DEMO:"+accountName,
+  width:190,
+  height:190,
+  correctLevel:QRCode.CorrectLevel.H
+ });
+
+ document.getElementById("qrName").textContent=
+ "Nama: "+profileName+" | Akun: "+accountName;
+
+ area.classList.remove("hidden");
+}
+
+function downloadQR(){
+ const target=document.getElementById("qrCode");
+ const canvas=target.querySelector("canvas");
+ const img=target.querySelector("img");
+
+ let url="";
+ if(canvas) url=canvas.toDataURL("image/png");
+ else if(img) url=img.src;
+
+ if(!url){
+  alert("Buat QR Code terlebih dahulu.");
+  return;
+ }
+
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="QR-Tabungan-Pelajar.png";
+ a.click();
+ }
+  
 loadData();render();loadProfile();
 </script>
 </body>
