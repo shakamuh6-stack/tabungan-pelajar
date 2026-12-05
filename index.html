@@ -392,7 +392,7 @@ function confirmReset(){
  closeReset();alert("Semua tabungan berhasil direset!");
 }
 
-/* DOMPET DIGITAL SIMULASI V2.0 — penyimpanan terpisah dari data tabungan V1.4.1 */
+/* DOMPET DIGITAL SIMULASI V2.0 — penyimpanan terpisah dari data tabungan */
 const WALLET_KEY="tabunganPelajarWalletV20";
 let walletData=null;
 let walletPin=null; // hanya berlaku selama halaman terbuka
@@ -460,7 +460,7 @@ function walletLoadProfile(){document.getElementById("walletProfileInput").value
 function walletShowQR(){const target=document.getElementById("walletQrCode");target.innerHTML="";if(typeof QRCode==="undefined"){target.textContent="QR tidak dapat dimuat. Periksa koneksi internet.";return;}new QRCode(target,{text:"TABUNGAN-PELAJAR-DEMO:"+walletData.current,width:180,height:180,correctLevel:QRCode.CorrectLevel.H});document.getElementById("walletQrLabel").textContent="Akun demo: "+walletData.current+" · Bukan QR pembayaran.";}
 function walletDownloadQR(){const target=document.getElementById("walletQrCode"),canvas=target.querySelector("canvas"),img=target.querySelector("img");let url=canvas?canvas.toDataURL("image/png"):(img?img.src:"");if(!url){alert("Tampilkan QR terlebih dahulu.");return;}const a=document.createElement("a");a.href=url;a.download="QR-Akun-Demo-Tabungan-Pelajar.png";a.click();}
 function walletRenderNotifications(){const box=document.getElementById("walletNotifications");box.innerHTML="";const items=walletCurrent().history.slice(0,20);if(!items.length){box.textContent="Belum ada notifikasi.";return;}items.forEach(t=>{const line=document.createElement("p");line.className="note";line.textContent="🔔 "+t.type+" · "+t.date+" · "+(t.amount>=0?"+":"−")+walletMoney(Math.abs(t.amount));box.appendChild(line);});}
-function walletReset(){if(!confirm("Hapus semua akun dan transaksi dompet demo? Data tabungan V1.4.1 tidak akan dihapus."))return;localStorage.removeItem(WALLET_KEY);localStorage.removeItem("tabunganPelajarV2Demo");walletPin=null;walletInit();alert("Data dompet demo direset. Data tabungan tetap aman.");}
+function walletReset(){if(!confirm("Hapus semua akun dan transaksi dompet demo? Data tabungan tidak akan dihapus."))return;localStorage.removeItem(WALLET_KEY);localStorage.removeItem("tabunganPelajarV2Demo");walletPin=null;walletInit();alert("Data dompet demo direset. Data tabungan tetap aman.");}
 function walletNavigate(id,button){const target=document.getElementById(id);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});document.querySelectorAll(".wallet-nav button").forEach(b=>b.classList.remove("active"));button.classList.add("active");}
 
 walletInit();
