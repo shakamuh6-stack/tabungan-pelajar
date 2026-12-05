@@ -43,6 +43,16 @@ a{color:#176b52}
 </header>
 
 <div class="container">
+ 
+<div class="card" style="display:flex;align-items:center;gap:14px">
+  <div id="profileAvatar" style="width:55px;height:55px;border-radius:50%;background:#176b52;color:white;display:grid;place-items:center;font-size:23px;font-weight:bold">S</div>
+  <div style="flex:1">
+    <b id="profileName">Shaka</b>
+    <p class="note" style="margin:5px 0">Pengguna Tabungan Pelajar</p>
+    <button class="secondary" onclick="editProfile()">Edit Profil</button>
+  </div>
+</div>
+ 
 <div class="balance">
 <small>Saldo Dompet Simulasi</small>
 <h1 id="balance">Rp0</h1>
@@ -263,7 +273,25 @@ function resetDemo(){
  localStorage.removeItem(KEY);
  loadData();render();
 }
-loadData();render();
+ 
+function editProfile(){
+ const oldName=localStorage.getItem("tpV2ProfileName")||"Shaka";
+ const name=prompt("Masukkan nama profil baru:",oldName);
+ if(name===null)return;
+ const clean=name.trim().slice(0,30);
+ if(!clean){
+  alert("Nama tidak boleh kosong.");
+  return;
+ }
+ localStorage.setItem("tpV2ProfileName",clean);
+ loadProfile();
+}
+function loadProfile(){
+ const name=localStorage.getItem("tpV2ProfileName")||"Shaka";
+ document.getElementById("profileName").textContent=name;
+ document.getElementById("profileAvatar").textContent=name.charAt(0).toUpperCase();
+}
+loadData();render();loadProfile();
 </script>
 </body>
 </html>
