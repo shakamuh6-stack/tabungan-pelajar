@@ -108,6 +108,17 @@ a{color:#176b52}
 <button class="secondary" onclick="addAccount()">＋ Buat Akun Demo</button>
 </div>
 
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <b>🔔 Notifikasi</b>
+    <button class="secondary" onclick="showNotifications()">Lihat Semua</button>
+  </div>
+  <p class="note">Pemberitahuan aktivitas transaksi akun kamu.</p>
+  <div id="notificationList">
+    <p class="note">Belum ada notifikasi.</p>
+  </div>
+</div>
+ 
 <div class="section">Riwayat Transaksi</div>
 <div class="card" id="history">
 <p class="note">Belum ada transaksi.</p>
@@ -350,6 +361,39 @@ function downloadQR(){
  a.click();
  }
   
+function showNotifications(){
+ const box=document.getElementById("notificationList");
+ const items=current().history;
+
+ box.innerHTML="";
+
+ if(!items.length){
+  box.textContent="Belum ada notifikasi.";
+  return;
+ }
+
+ items.slice(0,20).forEach(t=>{
+  const item=document.createElement("div");
+  item.style.padding="12px 0";
+  item.style.borderBottom="1px solid #edf1ee";
+
+  const title=document.createElement("b");
+  title.textContent="🔔 "+t.type;
+
+  const detail=document.createElement("p");
+  detail.className="note";
+  detail.textContent=t.date+" · "+t.note;
+
+  const value=document.createElement("b");
+  value.style.color=t.amount>=0?"#16834e":"#d34b4b";
+  value.textContent=(t.amount>=0?"+":"−")+
+   rupiah(Math.abs(t.amount));
+
+  item.append(title,detail,value);
+  box.appendChild(item);
+ });
+ }
+ 
 loadData();render();loadProfile();
 </script>
 </body>
