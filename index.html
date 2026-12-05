@@ -373,7 +373,7 @@ function restoreData(){
  reader.readAsText(file);
 }
 async function shareData(){
- const summary="TABUNGAN PELAJAR V1.4.1\nNama: "+(data.profileName||"Pengguna")+"\nTujuan: "+data.goalName+"\nTotal: "+money(totalMoney())+"\nTarget: "+money(data.target)+"\nTarget Harian: "+money(data.dailyTarget)+"\nTransaksi: "+data.transactions.length;
+ const summary="TABUNGAN PELAJAR V2.0\nNama: "+(data.profileName||"Pengguna")+"\nTujuan: "+data.goalName+"\nTotal: "+money(totalMoney())+"\nTarget: "+money(data.target)+"\nTarget Harian: "+money(data.dailyTarget)+"\nTransaksi: "+data.transactions.length;
  if(navigator.share){try{await navigator.share({title:"Tabungan Pelajar",text:summary});return;}catch(e){if(e.name==="AbortError")return;}}
  document.getElementById("shareText").value=summary;document.getElementById("shareStatus").textContent="";document.getElementById("shareModal").style.display="flex";
 }
