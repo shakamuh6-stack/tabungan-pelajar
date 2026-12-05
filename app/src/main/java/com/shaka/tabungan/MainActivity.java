@@ -46,6 +46,8 @@ public class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setAllowFileAccess(false);
+        
+        web.setWebChromeClient(new android.webkit.WebChromeClient());
 
         web.setBackgroundColor(0xFFF5F7FB);
         setContentView(web);
