@@ -232,6 +232,15 @@ function loadData(){
  try{const old=JSON.parse(localStorage.getItem(OLD_KEY)||"[]");if(Array.isArray(old)&&old.length){const migrated=defaultData();migrated.transactions=old.slice(0,MAX_TRANSACTIONS).map((day,index)=>({id:"legacy-"+index,amount:10000,note:"Migrasi tabungan lama - Hari "+String(day).slice(0,30),date:new Date().toISOString()}));return migrated;}}catch(e){console.warn("Data lama tidak dapat dibaca:",e);}
  return defaultData();
 }
+ try {
+    localStorage.setItem("tesPenyimpanan", "BERHASIL");
+    console.log(
+        "Tes penyimpanan:",
+        localStorage.getItem("tesPenyimpanan")
+    );
+} catch (e) {
+    console.error("Tes penyimpanan gagal:", e);
+ }
 let data=loadData();
 function money(n){return"Rp"+(Number(n)||0).toLocaleString("id-ID");}
 function totalMoney(){return data.transactions.reduce((sum,t)=>sum+t.amount,0);}
