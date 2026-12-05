@@ -103,6 +103,13 @@ a{color:#176b52}
 </div>
 
 <div class="card">
+  <b>🔐 PIN Keamanan Simulasi</b>
+  <p class="note">Buat PIN khusus untuk mengunci transaksi demo. Jangan gunakan PIN ATM atau e-wallet asli.</p>
+  <button class="primary" onclick="changeDemoPin()">Buat / Ganti PIN</button>
+  <p class="note" id="pinStatus">PIN belum dibuat.</p>
+</div>
+ 
+<div class="card">
 <b>Kelola Akun Demo</b>
 <p class="note">Buat akun latihan tambahan untuk mencoba transfer lokal.</p>
 <button class="secondary" onclick="addAccount()">＋ Buat Akun Demo</button>
@@ -208,6 +215,7 @@ function record(name,type,amount,note){
  });
 }
 function deposit(){
+ if(!verifyDemoPin())return;
  const n=amount("depositAmount");if(n===null)return;
  current().balance+=n;
  record(current(),"Tambah saldo",n,"Saldo simulasi ditambahkan");
@@ -216,6 +224,7 @@ function deposit(){
  alert("Saldo simulasi berhasil ditambahkan.");
 }
 function withdraw(){
+ if(!verifyDemoPin())return;
  const n=amount("withdrawAmount");if(n===null)return;
  if(n>current().balance){
   alert("Saldo simulasi tidak mencukupi.");return;
@@ -240,6 +249,7 @@ function renderRecipients(){
  }
 }
 function transfer(){
+ if(!verifyDemoPin())return;
  const n=amount("transferAmount");if(n===null)return;
  const to=document.getElementById("recipient").value;
  if(!data.accounts[to]||to===data.current){
@@ -393,6 +403,44 @@ function showNotifications(){
   box.appendChild(item);
  });
  }
+ 
+let demoPin = null;
+
+function changeDemoPin(){
+ const pin=prompt("Buat PIN simulasi 4 angka:");
+ if(pin===null)return;
+
+ if(!/^\d{4}$/.test(pin)){
+  alert("PIN harus terdiri dari 4 angka.");
+  return;
+ }
+
+ const confirmPin=prompt("Masukkan ulang PIN:");
+ if(confirmPin!==pin){
+  alert("PIN tidak cocok.");
+  return;
+ }
+
+ demoPin=pin;
+ document.getElementById("pinStatus").textContent=
+ "PIN simulasi sudah dibuat untuk sesi ini.";
+ alert("PIN simulasi berhasil dibuat!");
+}
+
+function verifyDemoPin(){
+ if(!demoPin){
+  alert("Buat PIN simulasi terlebih dahulu.");
+  return false;
+ }
+
+ const entered=prompt("Masukkan PIN simulasi:");
+ if(entered!==demoPin){
+  alert("PIN salah.");
+  return false;
+ }
+
+ return true;
+}
  
 loadData();render();loadProfile();
 </script>
