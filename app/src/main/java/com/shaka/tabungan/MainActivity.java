@@ -7,6 +7,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -30,8 +31,7 @@ public class MainActivity extends Activity {
 
         web.setWebViewClient(new WebViewClient() {
             @Override
-            public android.webkit.WebResourceResponse
-            shouldInterceptRequest(
+            public WebResourceResponse shouldInterceptRequest(
                 WebView view,
                 WebResourceRequest request
             ) {
@@ -44,10 +44,11 @@ public class MainActivity extends Activity {
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
-        settings.setDatabaseEnabled(true);
         settings.setAllowFileAccess(false);
-        
-        web.setWebChromeClient(new android.webkit.WebChromeClient());
+
+        web.setWebChromeClient(
+            new android.webkit.WebChromeClient()
+        );
 
         web.setBackgroundColor(0xFFF5F7FB);
         setContentView(web);
