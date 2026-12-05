@@ -1,9 +1,9 @@
 
 {
   "id": "./",
-  "name": "Tabungan Pelajar",
+  "name": "Tabungan Pelajar V2.0",
   "short_name": "Tabungan",
-  "description": "Aplikasi pencatat tabungan pelajar",
+  "description": "Aplikasi pencatat tabungan pelajar versi 2.0",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
