@@ -426,7 +426,7 @@ function walletInit(){
   try{const old=JSON.parse(localStorage.getItem("tabunganPelajarV2Demo")||"null");if(old&&old.accounts)raw=old;}catch(e){}
  }
  walletData=normalizeWalletData(raw||walletDefaultData());
- walletSave(false);walletRender();walletLoadProfile();
+ walletSave(false);walletRender();
 }
 function walletCurrent(){return walletData.accounts[walletData.current];}
 function walletMoney(n){return "Rp"+Number(n||0).toLocaleString("id-ID");}
