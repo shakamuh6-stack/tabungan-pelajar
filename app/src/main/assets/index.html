@@ -1,172 +1,209 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#176b52">
-<meta name="application-name" content="Tabungan Pelajar">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Tabungan Pelajar">
-<title>Tabungan Pelajar V1.4.1</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%23176b52'/%3E%3Ccircle cx='50' cy='50' r='31' fill='none' stroke='white' stroke-width='7'/%3E%3Cpath d='M50 24v52M37 38h20a9 9 0 010 18H40' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%23176b52'/%3E%3Ccircle cx='50' cy='50' r='31' fill='%2327a875'/%3E%3Cpath d='M50 24v52M37 38h20a9 9 0 010 18H40' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="manifest" href="./manifest.json">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f7f5;color:#17251f;font-family:Arial,sans-serif;min-height:100vh;transition:.3s;position:relative}
-body::before{content:"";position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;opacity:.15;pointer-events:none}
-body.green::before{background-image:url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200")}
-body.anime::before{background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200")}
-body.football::before{background-image:url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200")}
-body.aesthetic::before{background-image:url("https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1200")}
-body.dark::before{background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200");opacity:.2}
-header,main{position:relative;z-index:1}
-header{background:linear-gradient(135deg,#176b52,#24966e);color:white;padding:25px 20px 40px;border-radius:0 0 25px 25px}
-.brand{display:flex;align-items:center;gap:12px;margin:12px 55px 8px 0}
-.app-logo{width:58px;height:58px;flex-shrink:0}
-.brand h1{margin:0;font-size:24px;line-height:1.2}
-header p{font-size:13px;margin:0}
-.settings-top{position:absolute;top:18px;right:18px;width:43px;height:43px;padding:0;margin:0;border-radius:12px;background:#ffffff28;color:white;font-size:22px}
-main{max-width:550px;margin:-20px auto 25px;padding:0 15px}
-.card{background:#ffffffed;border-radius:17px;padding:18px;margin-bottom:14px;box-shadow:0 4px 15px #0000000c;backdrop-filter:blur(8px)}
-.label{font-size:12px;color:#718078}
-.amount{font-size:29px;font-weight:bold;color:#176b52;margin:10px 0}
-.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.track{height:11px;background:#e7eee9;border-radius:20px;margin:15px 0;overflow:hidden}
-.fill{height:100%;background:#27a875;width:0;transition:.3s}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#f1f8f4;padding:13px;border-radius:12px}
-.stat b{display:block;font-size:17px;margin-top:7px}
-h2{font-size:17px;margin:0 0 13px}
-input,select{width:100%;padding:13px;border:1px solid #dce7df;border-radius:10px;font-size:14px;background:white;color:#17251f;margin:7px 0 12px}
-button{width:100%;padding:13px;border:0;border-radius:11px;font-weight:bold;font-size:14px;margin-top:7px;cursor:pointer}
-.primary{background:#176b52;color:white}.secondary{background:#e8f5ef;color:#176b52}.danger{background:#fff0ef;color:#b23b34}
-.note{font-size:12px;color:#718078;line-height:1.5}
-.history{border-bottom:1px solid #edf1ed;padding:11px 0;font-size:13px}.history:last-child{border:0}
-.tag{font-size:11px;background:#e8f5ef;color:#176b52;padding:5px 8px;border-radius:20px}
-.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.settings-button{min-height:85px;background:#f0f7f2;color:#176b52;border:1px solid #e0eee4;margin:0}
-.settings-button span{display:block;font-size:23px;margin-bottom:6px}
-.settings-card{display:none;position:fixed;top:72px;right:12px;width:min(380px,calc(100% - 24px));max-height:80vh;overflow-y:auto;z-index:100;margin:0;box-shadow:0 8px 35px #0004}
-.settings-card.active{display:block}
-.settings-panel{display:none;margin-top:14px;padding-top:14px;border-top:1px solid #e5eee8}
-.settings-panel.active{display:block}
-.back-button{background:#edf2ee;color:#52645a}
-.theme-preview{width:100%;height:125px;border-radius:13px;margin:10px 0;background-size:cover;background-position:center;border:1px solid #dce7df}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:1000;align-items:center;justify-content:center;padding:20px}
-.modal-box{background:white;color:#17251f;width:100%;max-width:400px;padding:20px;border-radius:17px;max-height:85vh;overflow-y:auto}
-.modal-box textarea{width:100%;min-height:130px;padding:12px;border:1px solid #dce7df;border-radius:10px;font-family:Arial,sans-serif;font-size:13px}
-.modal-actions{display:flex;gap:8px}.modal-actions button{flex:1}
-.settings-panel label{font-size:13px}
-.settings-panel input[type=checkbox]{width:auto;margin-right:7px}
-.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px}
-.calendar-head button{width:40px;margin:0;padding:9px}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.calendar-day{min-height:48px;background:#f1f7f3;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;position:relative}
-.calendar-day small{font-size:9px;margin-top:3px;color:#176b52}
-.calendar-day.saved{background:#d9f5e5;color:#176b52;font-weight:bold}
-.calendar-day.today{outline:2px solid #24966e}.calendar-day.empty{background:transparent}
-.calendar-week{font-size:10px;color:#718078;padding:6px 0}
-.achievement-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.achievement{padding:13px 8px;border-radius:12px;background:#f1f5f2;text-align:center;border:1px solid #e4ece6}
-.achievement.unlocked{background:#e1f6e9;border-color:#9ed9b4}
-.achievement .emoji{font-size:30px;display:block;margin-bottom:7px}
-.achievement b{display:block;font-size:13px}
-.achievement small{display:block;margin-top:5px;font-size:10px;color:#718078}
-.chart-wrap{position:relative;width:100%;height:220px}#chart{width:100%;height:100%}
-.chart-legend{display:flex;gap:15px;font-size:11px;color:#718078;margin-top:10px}
-.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
-.progress-small{height:8px;background:#e5eee8;border-radius:10px;overflow:hidden;margin:10px 0}
-.progress-small div{height:100%;background:#27a875}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
-.piece{position:absolute;top:-15px;width:9px;height:13px;animation:fall 1.7s linear forwards}
-@keyframes fall{to{transform:translateY(105vh) rotate(700deg);opacity:0}}
-body.dark{background:#101a16;color:#edf7f0}
-body.dark .card{background:#1d2b24ed;color:#edf7f0}
-body.dark input,body.dark select{background:#25372d;color:white;border-color:#405347}
-body.dark .stat{background:#26382e}body.dark .label{color:#b0c3b7}
-body.dark .history{border-color:#35473b}body.dark .note{color:#b0c3b7}
-body.dark .settings-button{background:#26382e;color:#b9f2d2;border-color:#405347}
-body.dark .settings-panel{border-color:#405347}
-body.dark .back-button{background:#35473b;color:white}
-body.dark .amount{color:#8ce0b4}
-body.dark .calendar-day{background:#26382e;color:white}
-body.dark .calendar-day.saved{background:#315b43}
-body.dark .achievement{background:#26382e;border-color:#405347}
-body.dark .achievement.unlocked{background:#315b43}
-body.dark .modal-box{background:#1d2b24;color:white}
-body.dark .progress-small{background:#405347}
-body.aesthetic{background:#f5eee6}body.aesthetic .card{background:#fffaf4ed}
-body.football{background:#eaf1e8}body.football .card{background:#f8fff5ed}
-body.anime{background:#f6eefa}body.anime .card{background:#fffaffed}
-@media(max-width:380px){.brand h1{font-size:20px}.app-logo{width:50px;height:50px}.calendar-day{min-height:40px}}
-</style>
-</head>
-<body class="green">
-<header>
- <button class="settings-top" onclick="toggleSettings()" aria-label="Buka pengaturan">⚙️</button>
- <span class="tag">VERSI 1.4.1</span>
- <div class="brand">
-  <svg class="app-logo" viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" rx="27" fill="#e8fff0"/><circle cx="50" cy="52" r="31" fill="#27a875"/><circle cx="50" cy="52" r="25" fill="none" stroke="white" stroke-width="2"/><path d="M50 31v42M39 40h19a8 8 0 010 16H42" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/><path d="M65 17c-1 10-8 16-18 16 1-10 8-16 18-16Z" fill="#a5efbd"/></svg>
-  <h1>Tabungan Pelajar</h1>
- </div>
- <p>Mulai menabung, wujudkan impianmu!</p>
-</header>
-<main>
-<section class="card">
- <div class="row"><span class="label">TOTAL TABUNGAN</span><span id="percent">0%</span></div>
- <div class="amount" id="total">Rp0</div><div class="label" id="targetLabel">Target: Rp1.000</div>
- <div class="track"><div class="fill" id="bar"></div></div>
- <div class="row label"><span id="progressText">0% tercapai</span><span id="remaining">Kurang Rp1.000</span></div>
+<!DOCTYPE html>  <html lang="id">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width,initial-scale=1">  
+<meta name="theme-color" content="#176b52">  
+<meta name="application-name" content="Tabungan Pelajar">  
+<meta name="apple-mobile-web-app-capable" content="yes">  
+<meta name="apple-mobile-web-app-title" content="Tabungan Pelajar">  
+<title>Tabungan Pelajar V2.0</title>  
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%23176b52'/%3E%3Ccircle cx='50' cy='50' r='31' fill='none' stroke='white' stroke-width='7'/%3E%3Cpath d='M50 24v52M37 38h20a9 9 0 010 18H40' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">  
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%23176b52'/%3E%3Ccircle cx='50' cy='50' r='31' fill='%2327a875'/%3E%3Cpath d='M50 24v52M37 38h20a9 9 0 010 18H40' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">  
+<link rel="manifest" href="./manifest.json">  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>  
+<style>  
+*{box-sizing:border-box}  
+body{margin:0;background:#f3f7f5;color:#17251f;font-family:Arial,sans-serif;min-height:100vh;transition:.3s;position:relative}  
+body::before{content:"";position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;opacity:.15;pointer-events:none}  
+body.green::before{background-image:url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200")}  
+body.anime::before{background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200")}  
+body.football::before{background-image:url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200")}  
+body.aesthetic::before{background-image:url("https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1200")}  
+body.dark::before{background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200");opacity:.2}  
+header,main{position:relative;z-index:1}  
+header{background:linear-gradient(135deg,#176b52,#24966e);color:white;padding:25px 20px 40px;border-radius:0 0 25px 25px}  
+.brand{display:flex;align-items:center;gap:12px;margin:12px 55px 8px 0}  
+.app-logo{width:58px;height:58px;flex-shrink:0}  
+.brand h1{margin:0;font-size:24px;line-height:1.2}  
+header p{font-size:13px;margin:0}  
+.settings-top{position:absolute;top:18px;right:18px;width:43px;height:43px;padding:0;margin:0;border-radius:12px;background:#ffffff28;color:white;font-size:22px}  
+main{max-width:550px;margin:-20px auto 25px;padding:0 15px}  
+.card{background:#ffffffed;border-radius:17px;padding:18px;margin-bottom:14px;box-shadow:0 4px 15px #0000000c;backdrop-filter:blur(8px)}  
+.label{font-size:12px;color:#718078}  
+.amount{font-size:29px;font-weight:bold;color:#176b52;margin:10px 0}  
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}  
+.track{height:11px;background:#e7eee9;border-radius:20px;margin:15px 0;overflow:hidden}  
+.fill{height:100%;background:#27a875;width:0;transition:.3s}  
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}  
+.stat{background:#f1f8f4;padding:13px;border-radius:12px}  
+.stat b{display:block;font-size:17px;margin-top:7px}  
+h2{font-size:17px;margin:0 0 13px}  
+input,select{width:100%;padding:13px;border:1px solid #dce7df;border-radius:10px;font-size:14px;background:white;color:#17251f;margin:7px 0 12px}  
+button{width:100%;padding:13px;border:0;border-radius:11px;font-weight:bold;font-size:14px;margin-top:7px;cursor:pointer}  
+.primary{background:#176b52;color:white}.secondary{background:#e8f5ef;color:#176b52}.danger{background:#fff0ef;color:#b23b34}  
+.note{font-size:12px;color:#718078;line-height:1.5}  
+.history{border-bottom:1px solid #edf1ed;padding:11px 0;font-size:13px}.history:last-child{border:0}  
+.tag{font-size:11px;background:#e8f5ef;color:#176b52;padding:5px 8px;border-radius:20px}  
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}  
+.settings-button{min-height:85px;background:#f0f7f2;color:#176b52;border:1px solid #e0eee4;margin:0}  
+.settings-button span{display:block;font-size:23px;margin-bottom:6px}  
+.settings-card{display:none;position:fixed;top:72px;right:12px;width:min(380px,calc(100% - 24px));max-height:80vh;overflow-y:auto;z-index:100;margin:0;box-shadow:0 8px 35px #0004}  
+.settings-card.active{display:block}  
+.settings-panel{display:none;margin-top:14px;padding-top:14px;border-top:1px solid #e5eee8}  
+.settings-panel.active{display:block}  
+.back-button{background:#edf2ee;color:#52645a}  
+.theme-preview{width:100%;height:125px;border-radius:13px;margin:10px 0;background-size:cover;background-position:center;border:1px solid #dce7df}  
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:1000;align-items:center;justify-content:center;padding:20px}  
+.modal-box{background:white;color:#17251f;width:100%;max-width:400px;padding:20px;border-radius:17px;max-height:85vh;overflow-y:auto}  
+.modal-box textarea{width:100%;min-height:130px;padding:12px;border:1px solid #dce7df;border-radius:10px;font-family:Arial,sans-serif;font-size:13px}  
+.modal-actions{display:flex;gap:8px}.modal-actions button{flex:1}  
+.settings-panel label{font-size:13px}  
+.settings-panel input[type=checkbox]{width:auto;margin-right:7px}  
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px}  
+.calendar-head button{width:40px;margin:0;padding:9px}  
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}  
+.calendar-day{min-height:48px;background:#f1f7f3;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;position:relative}  
+.calendar-day small{font-size:9px;margin-top:3px;color:#176b52}  
+.calendar-day.saved{background:#d9f5e5;color:#176b52;font-weight:bold}  
+.calendar-day.today{outline:2px solid #24966e}.calendar-day.empty{background:transparent}  
+.calendar-week{font-size:10px;color:#718078;padding:6px 0}  
+.achievement-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}  
+.achievement{padding:13px 8px;border-radius:12px;background:#f1f5f2;text-align:center;border:1px solid #e4ece6}  
+.achievement.unlocked{background:#e1f6e9;border-color:#9ed9b4}  
+.achievement .emoji{font-size:30px;display:block;margin-bottom:7px}  
+.achievement b{display:block;font-size:13px}  
+.achievement small{display:block;margin-top:5px;font-size:10px;color:#718078}  
+.chart-wrap{position:relative;width:100%;height:220px}#chart{width:100%;height:100%}  
+.chart-legend{display:flex;gap:15px;font-size:11px;color:#718078;margin-top:10px}  
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}  
+.progress-small{height:8px;background:#e5eee8;border-radius:10px;overflow:hidden;margin:10px 0}  
+.progress-small div{height:100%;background:#27a875}  
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}  
+.piece{position:absolute;top:-15px;width:9px;height:13px;animation:fall 1.7s linear forwards}  
+@keyframes fall{to{transform:translateY(105vh) rotate(700deg);opacity:0}}  
+body.dark{background:#101a16;color:#edf7f0}  
+body.dark .card{background:#1d2b24ed;color:#edf7f0}  
+body.dark input,body.dark select{background:#25372d;color:white;border-color:#405347}  
+body.dark .stat{background:#26382e}body.dark .label{color:#b0c3b7}  
+body.dark .history{border-color:#35473b}body.dark .note{color:#b0c3b7}  
+body.dark .settings-button{background:#26382e;color:#b9f2d2;border-color:#405347}  
+body.dark .settings-panel{border-color:#405347}  
+body.dark .back-button{background:#35473b;color:white}  
+body.dark .amount{color:#8ce0b4}  
+body.dark .calendar-day{background:#26382e;color:white}  
+body.dark .calendar-day.saved{background:#315b43}  
+body.dark .achievement{background:#26382e;border-color:#405347}  
+body.dark .achievement.unlocked{background:#315b43}  
+body.dark .modal-box{background:#1d2b24;color:white}  
+body.dark .progress-small{background:#405347}  
+body.aesthetic{background:#f5eee6}body.aesthetic .card{background:#fffaf4ed}  
+body.football{background:#eaf1e8}body.football .card{background:#f8fff5ed}  
+body.anime{background:#f6eefa}body.anime .card{background:#fffaffed}  
+@media(max-width:380px){.brand h1{font-size:20px}.app-logo{width:50px;height:50px}.calendar-day{min-height:40px}}  /* DOMPET DIGITAL SIMULASI V2.0 */
+.wallet-balance{background:linear-gradient(135deg,#176b52,#24966e);color:white;border-radius:18px;padding:20px;margin:12px 0;box-shadow:0 6px 18px #176b5225}
+.wallet-balance small{opacity:.88}.wallet-balance h2{font-size:29px;margin:9px 0 14px;color:white}
+.wallet-balance select{background:#ffffff20;color:white;border:1px solid #ffffff70;margin:8px 0 0}
+.wallet-balance option{color:#17251f}
+.wallet-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.wallet-action{background:#f0f8f3;color:#176b52;border:1px solid #e0eee4;border-radius:13px;padding:13px 4px;margin:0;min-height:72px}
+.wallet-action span{display:block;font-size:23px;margin-bottom:5px}
+.wallet-panel{display:none;margin-top:12px;padding:14px;background:#f5faf6;border-radius:13px}
+.wallet-panel.active{display:block}
+.wallet-tx{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e8eee9;font-size:13px}
+.wallet-tx:last-child{border:0}
+.wallet-in{color:#16834e;font-weight:bold}.wallet-out{color:#b23b34;font-weight:bold}
+.wallet-nav{position:fixed;bottom:0;left:0;right:0;z-index:900;background:#fff;box-shadow:0 -3px 15px #00000014;display:grid;grid-template-columns:repeat(2,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
+.wallet-nav button{margin:0;background:#e8f5ef;color:#176b52;padding:10px;border-radius:11px}
+.wallet-nav button.active{background:#176b52;color:white}
+body{padding-bottom:70px}
+body.dark .wallet-panel{background:#26382e}body.dark .wallet-action{background:#26382e;color:#b9f2d2;border-color:#405347}
+body.dark .wallet-tx{border-color:#405347}
+
+</style>  
+</head>  
+<body class="green">  
+<header>  
+ <button class="settings-top" onclick="toggleSettings()" aria-label="Buka pengaturan">⚙️</button>  
+ <span class="tag">VERSI 2.0</span>  
+ <div class="brand">  
+  <svg class="app-logo" viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" rx="27" fill="#e8fff0"/><circle cx="50" cy="52" r="31" fill="#27a875"/><circle cx="50" cy="52" r="25" fill="none" stroke="white" stroke-width="2"/><path d="M50 31v42M39 40h19a8 8 0 010 16H42" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/><path d="M65 17c-1 10-8 16-18 16 1-10 8-16 18-16Z" fill="#a5efbd"/></svg>  
+  <h1>Tabungan Pelajar</h1>  
+ </div>  
+ <p>Dompet simulasi dan tabungan dalam satu aplikasi!</p>  
+</header>  
+  <main>
+<section class="card" id="walletSection">
+  <div style="text-align:center;padding:35px 15px">
+    <h2>Dompet Digital</h2>
+    <div style="display:inline-block;background:#fff3cd;color:#856404;padding:8px 16px;border-radius:20px;font-weight:bold;margin:12px 0">
+      COMING SOON
+    </div>
+    <h3>Segera Hadir!</h3>
+    <p class="note">
+      Fitur Dompet Digital sedang dalam tahap pengembangan.
+      Transfer uang sungguhan belum tersedia.
+    </p>
+  </div>
 </section>
-<section class="card stats">
- <div class="stat"><span class="label">TOTAL SETORAN</span><b id="transactions">0 kali</b></div>
- <div class="stat"><span class="label">TARGET</span><b id="targetShort">Rp1.000</b></div>
-</section>
-<section class="card">
- <h2>🎯 Atur Target Tabungan</h2><label class="label" for="goalName">Nama tabungan</label><input id="goalName" maxlength="40" placeholder="Nama tabungan">
- <label class="label" for="targetInput">Nominal target</label><input id="targetInput" type="number" min="1000" step="1000" placeholder="Contoh: 500000"><button class="secondary" onclick="saveTarget()">Simpan Target</button>
-</section>
-<section class="card">
- <h2>💰 Tambah Setoran</h2><label class="label" for="depositInput">Nominal setoran (minimal Rp1.000)</label><input id="depositInput" type="number" min="1000" step="1000" placeholder="Masukkan nominal">
- <label class="label" for="depositNote">Catatan (opsional)</label><input id="depositNote" maxlength="60" placeholder="Contoh: Uang jajan"><button class="primary" onclick="deposit()">+ Simpan Setoran</button>
-</section>
-<section class="card">
- <h2>🌞 Target Menabung Harian</h2><label class="label" for="dailyTargetInput">Target nominal per hari</label><input id="dailyTargetInput" type="number" min="1000" step="1000" placeholder="Contoh: 10000">
- <button class="secondary" onclick="saveDailyTarget()">Simpan Target Harian</button><div class="row"><span class="label">Tabungan hari ini</span><b id="todayAmount">Rp0</b></div>
- <div class="progress-small"><div id="dailyBar" style="width:0%"></div></div><p class="note" id="dailyMessage">Mulai menabung hari ini!</p>
-</section>
-<section class="card">
- <h2>📅 Kalender Menabung</h2><div class="calendar-head"><button class="secondary" onclick="changeMonth(-1)">❮</button><b id="calendarTitle">Bulan</b><button class="secondary" onclick="changeMonth(1)">❯</button></div>
- <div class="calendar-grid" id="calendar"></div><p class="note" id="calendarSummary"></p>
-</section>
-<section class="card">
- <h2>📊 Grafik Perkembangan</h2><p class="note">Perkembangan saldo tabungan selama 7 hari terakhir.</p><div class="chart-wrap"><canvas id="chart"></canvas></div>
- <div class="chart-legend"><span><i class="legend-dot" style="background:#27a875"></i>Saldo tabungan</span></div>
-</section>
-<section class="card">
- <h2>🏆 Prestasi dan Lencana</h2><p class="note" id="achievementCount">0 prestasi terbuka</p><div class="achievement-grid" id="achievements"></div>
-</section>
-<section class="card">
- <h2>📜 Riwayat Tabungan</h2><div id="history"></div><p class="note" id="emptyHistory">Belum ada transaksi.</p>
-</section>
-<section class="card settings-card" id="settingsCard">
- <div class="row"><h2>⚙️ Pengaturan</h2><button style="width:42px;margin:0" class="danger" onclick="toggleSettings()">✕</button></div>
- <div class="settings-grid">
-  <button class="settings-button" onclick="openSettings('themePanel')"><span>🎨</span>Tema Aplikasi</button>
-  <button class="settings-button" onclick="openSettings('profilePanel')"><span>👤</span>Profil Tabungan</button>
-  <button class="settings-button" onclick="openSettings('effectsPanel')"><span>🔔</span>Efek Menabung</button>
-  <button class="settings-button" onclick="openSettings('backupPanel')"><span>💾</span>Backup Data</button>
-  <button class="settings-button" onclick="openSettings('aboutPanel')"><span>ℹ️</span>Tentang Aplikasi</button>
- </div>
- <div class="settings-panel" id="themePanel"><h2>🎨 Tema Aplikasi</h2><label class="label" for="themeSelect">Pilih tema</label><select id="themeSelect" onchange="changeTheme()"><option value="green">Hijau</option><option value="anime">Anime</option><option value="football">Sepak Bola</option><option value="aesthetic">Aesthetic</option><option value="dark">Dark Mode</option></select><div id="themePreview" class="theme-preview"></div><p class="note" id="themeDescription"></p><button class="back-button" onclick="closeSettingsPanel()">Kembali</button></div>
+
+<section class="card" id="savingsStart">
+ <div class="row"><span class="label">TOTAL TABUNGAN</span><span id="percent">0%</span></div>  
+ <div class="amount" id="total">Rp0</div><div class="label" id="targetLabel">Target: Rp1.000</div>  
+ <div class="track"><div class="fill" id="bar"></div></div>  
+ <div class="row label"><span id="progressText">0% tercapai</span><span id="remaining">Kurang Rp1.000</span></div>  
+</section>  
+<section class="card stats">  
+ <div class="stat"><span class="label">TOTAL SETORAN</span><b id="transactions">0 kali</b></div>  
+ <div class="stat"><span class="label">TARGET</span><b id="targetShort">Rp1.000</b></div>  
+</section>  
+<section class="card">  
+ <h2>🎯 Atur Target Tabungan</h2><label class="label" for="goalName">Nama tabungan</label><input id="goalName" maxlength="40" placeholder="Nama tabungan">  
+ <label class="label" for="targetInput">Nominal target</label><input id="targetInput" type="number" min="1000" step="1000" placeholder="Contoh: 500000"><button class="secondary" onclick="saveTarget()">Simpan Target</button>  
+</section>  
+<section class="card">  
+ <h2>💰 Tambah Setoran</h2><label class="label" for="depositInput">Nominal setoran (minimal Rp1.000)</label><input id="depositInput" type="number" min="1000" step="1000" placeholder="Masukkan nominal">  
+ <label class="label" for="depositNote">Catatan (opsional)</label><input id="depositNote" maxlength="60" placeholder="Contoh: Uang jajan"><button class="primary" onclick="deposit()">+ Simpan Setoran</button>  
+</section>  
+<section class="card">  
+ <h2>🌞 Target Menabung Harian</h2><label class="label" for="dailyTargetInput">Target nominal per hari</label><input id="dailyTargetInput" type="number" min="1000" step="1000" placeholder="Contoh: 10000">  
+ <button class="secondary" onclick="saveDailyTarget()">Simpan Target Harian</button><div class="row"><span class="label">Tabungan hari ini</span><b id="todayAmount">Rp0</b></div>  
+ <div class="progress-small"><div id="dailyBar" style="width:0%"></div></div><p class="note" id="dailyMessage">Mulai menabung hari ini!</p>  
+</section>  
+<section class="card">  
+ <h2>📅 Kalender Menabung</h2><div class="calendar-head"><button class="secondary" onclick="changeMonth(-1)">❮</button><b id="calendarTitle">Bulan</b><button class="secondary" onclick="changeMonth(1)">❯</button></div>  
+ <div class="calendar-grid" id="calendar"></div><p class="note" id="calendarSummary"></p>  
+</section>  
+<section class="card">  
+ <h2>📊 Grafik Perkembangan</h2><p class="note">Perkembangan saldo tabungan selama 7 hari terakhir.</p><div class="chart-wrap"><canvas id="chart"></canvas></div>  
+ <div class="chart-legend"><span><i class="legend-dot" style="background:#27a875"></i>Saldo tabungan</span></div>  
+</section>  
+<section class="card">  
+ <h2>🏆 Prestasi dan Lencana</h2><p class="note" id="achievementCount">0 prestasi terbuka</p><div class="achievement-grid" id="achievements"></div>  
+</section>  
+<section class="card">  
+ <h2>📜 Riwayat Tabungan</h2><div id="history"></div><p class="note" id="emptyHistory">Belum ada transaksi.</p>  
+</section>  
+<section class="card settings-card" id="settingsCard">  
+ <div class="row"><h2>⚙️ Pengaturan</h2><button style="width:42px;margin:0" class="danger" onclick="toggleSettings()">✕</button></div>  
+ <div class="settings-grid">  
+  <button class="settings-button" onclick="openSettings('themePanel')"><span>🎨</span>Tema Aplikasi</button>  
+  <button class="settings-button" onclick="openSettings('profilePanel')"><span>👤</span>Profil Tabungan</button>  
+  <button class="settings-button" onclick="openSettings('effectsPanel')"><span>🔔</span>Efek Menabung</button>  
+  <button class="settings-button" onclick="openSettings('backupPanel')"><span>💾</span>Backup Data</button>  
+  <button class="settings-button" onclick="openSettings('aboutPanel')"><span>ℹ️</span>Tentang Aplikasi</button>  
+ </div>  
+ <div class="settings-panel" id="themePanel"><h2>🎨 Tema Aplikasi</h2><label class="label" for="themeSelect">Pilih tema</label><select id="themeSelect" onchange="changeTheme()"><option value="green">Hijau</option><option value="anime">Anime</option><option value="football">Sepak Bola</option><option value="aesthetic">Aesthetic</option><option value="dark">Dark Mode</option></select><div id="themePreview" class="theme-preview"></div><p class="note" id="themeDescription"></p><button class="back-button" onclick="closeSettingsPanel()">Kembali</button></div>  
  <div class="settings-panel" id="profilePanel"><h2>👤 Profil Tabungan</h2><label class="label" for="profileName">Nama pemilik</label><input id="profileName" maxlength="30" placeholder="Nama kamu"><button class="secondary" onclick="saveProfile()">Simpan Nama</button><button class="back-button" onclick="closeSettingsPanel()">Kembali</button></div>
  <div class="settings-panel" id="effectsPanel"><h2>🔔 Efek Menabung</h2><label><input type="checkbox" id="soundToggle">Sound Cling!</label><br><label><input type="checkbox" id="confettiToggle">Confetti</label><br><label><input type="checkbox" id="stickerToggle">Stiker sederhana</label><button class="secondary" onclick="saveEffects()">Simpan Pengaturan</button><button class="back-button" onclick="closeSettingsPanel()">Kembali</button></div>
  <div class="settings-panel" id="backupPanel"><h2>💾 Backup dan Restore</h2><p class="note">Simpan seluruh data tabungan ke file JSON agar data tidak hilang ketika berganti perangkat.</p><button class="primary" onclick="backupData()">⬇️ Backup Data</button><p class="note">Untuk mengembalikan data, pilih file backup JSON yang sebelumnya kamu simpan.</p><input type="file" id="restoreFile" accept=".json,application/json"><button class="secondary" onclick="restoreData()">⬆️ Restore Data</button><p class="note" id="backupStatus"></p><button class="back-button" onclick="closeSettingsPanel()">Kembali</button></div>
- <div class="settings-panel" id="aboutPanel"><div style="text-align:center;padding:12px 0"><svg viewBox="0 0 100 100" width="85" height="85"><rect x="3" y="3" width="94" height="94" rx="27" fill="#176b52"/><circle cx="50" cy="52" r="31" fill="#27a875"/><circle cx="50" cy="52" r="25" fill="none" stroke="white" stroke-width="2"/><path d="M50 31v42M39 40h19a8 8 0 010 16H42" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/></svg></div><h2 style="text-align:center">Tabungan Pelajar</h2><p class="note" style="text-align:center">Versi 1.4.1<br>Aplikasi pencatat tabungan sederhana untuk pelajar.<br><br>Kalender menabung, prestasi, grafik, target harian, dan backup data.<br><br>Semua fitur gratis.</p><button class="back-button" onclick="closeSettingsPanel()">Kembali</button></div>
+ <div class="settings-panel" id="aboutPanel"><div style="text-align:center;padding:12px 0"><svg viewBox="0 0 100 100" width="85" height="85"><rect x="3" y="3" width="94" height="94" rx="27" fill="#176b52"/><circle cx="50" cy="52" r="31" fill="#27a875"/><circle cx="50" cy="52" r="25" fill="none" stroke="white" stroke-width="2"/><path d="M50 31v42M39 40h19a8 8 0 010 16H42" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/></svg></div><h2 style="text-align:center">Tabungan Pelajar</h2><p class="note" style="text-align:center">Versi 2.0<br>Dompet simulasi dan pencatat tabungan pelajar.<br><br>Kalender menabung, prestasi, grafik, target harian, dan backup data.<br><br>Semua fitur gratis.</p><button class="back-button" onclick="closeSettingsPanel()">Kembali</button></div>
 </section>
 <section class="card"><div id="motivation" class="note">🌱 Mulai menabung hari ini!</div><button class="secondary" onclick="shareData()">Bagikan Ringkasan</button><button class="danger" onclick="resetData()">Reset Semua Tabungan</button></section>
 </main>
+<nav class="wallet-nav">
+  <button id="navSavings" class="active" onclick="walletNavigate('savingsStart',this)">Tabungan</button>
+  <button id="navWallet" onclick="walletNavigate('walletSection',this)">Dompet</button>
+</nav>
 <div id="shareModal" class="modal"><div class="modal-box"><h2>📤 Bagikan Ringkasan</h2><textarea id="shareText" readonly></textarea><p id="shareStatus" class="note"></p><div class="modal-actions"><button class="primary" onclick="copySummary()">Salin</button><button class="danger" onclick="closeShare()">Tutup</button></div></div></div>
 <div id="resetModal" class="modal"><div class="modal-box"><h2>⚠️ Reset Semua Tabungan?</h2><p>Saldo dan seluruh riwayat setoran akan dihapus. Target dan pengaturan tetap disimpan.</p><div class="modal-actions"><button class="danger" onclick="confirmReset()">Ya, Reset</button><button class="secondary" onclick="closeReset()">Batal</button></div></div></div>
 <div id="confetti"></div>
@@ -301,7 +338,7 @@ function render(){
 
 function backupData(){
  try{
-  const backup={app:"Tabungan Pelajar",version:"1.4.1",backupDate:new Date().toISOString(),data};
+  const backup={app:"Tabungan Pelajar",version:"2.0",backupDate:new Date().toISOString(),data,walletData:walletData||null};
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");
   link.href=url;link.download="backup-tabungan-pelajar.json";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   document.getElementById("backupStatus").textContent="Backup berhasil dibuat!";
@@ -323,6 +360,9 @@ function restoreData(){
    }
    const previous=data;data=next;
    if(!save()){data=previous;render();return;}
+   if(backup.walletData && typeof normalizeWalletData==="function"){
+    try{walletData=normalizeWalletData(backup.walletData);localStorage.setItem(WALLET_KEY,JSON.stringify(walletData));walletRender();}catch(walletError){console.warn("Bagian backup dompet dilewati:",walletError);}
+   }
    document.getElementById("backupStatus").textContent="Restore berhasil!";
    document.getElementById("restoreFile").value="";
    alert("Data berhasil dipulihkan!");
@@ -332,7 +372,7 @@ function restoreData(){
  reader.readAsText(file);
 }
 async function shareData(){
- const summary="TABUNGAN PELAJAR V1.4.1\nNama: "+(data.profileName||"Pengguna")+"\nTujuan: "+data.goalName+"\nTotal: "+money(totalMoney())+"\nTarget: "+money(data.target)+"\nTarget Harian: "+money(data.dailyTarget)+"\nTransaksi: "+data.transactions.length;
+ const summary="TABUNGAN PELAJAR V2.0\nNama: "+(data.profileName||"Pengguna")+"\nTujuan: "+data.goalName+"\nTotal: "+money(totalMoney())+"\nTarget: "+money(data.target)+"\nTarget Harian: "+money(data.dailyTarget)+"\nTransaksi: "+data.transactions.length;
  if(navigator.share){try{await navigator.share({title:"Tabungan Pelajar",text:summary});return;}catch(e){if(e.name==="AbortError")return;}}
  document.getElementById("shareText").value=summary;document.getElementById("shareStatus").textContent="";document.getElementById("shareModal").style.display="flex";
 }
@@ -350,8 +390,114 @@ function confirmReset(){
  try{localStorage.removeItem(OLD_KEY);}catch(e){}
  closeReset();alert("Semua tabungan berhasil direset!");
 }
+
+/* DOMPET DIGITAL SIMULASI V2.0 — penyimpanan terpisah dari data tabungan */
+const WALLET_KEY="tabunganPelajarWalletV20";
+let walletData=null;
+let walletPin=null; // hanya berlaku selama halaman terbuka
+function walletDefaultData(){return{current:"Shaka",profileName:localStorage.getItem("tpV2ProfileName")||"Shaka",accounts:{Shaka:{balance:50000,history:[]},Alya:{balance:30000,history:[]}}};}
+function normalizeWalletData(raw){
+ if(!raw||typeof raw!=="object"||!raw.accounts||typeof raw.accounts!=="object")return walletDefaultData();
+ const accounts={};
+ Object.keys(raw.accounts).slice(0,30).forEach(name=>{
+  const a=raw.accounts[name];if(!a||typeof a!=="object")return;
+  const balance=Number(a.balance);if(!Number.isSafeInteger(balance)||balance<0)return;
+  const history=Array.isArray(a.history)?a.history.slice(0,500).filter(t=>t&&typeof t.type==="string"&&Number.isSafeInteger(Number(t.amount))).map(t=>({type:String(t.type).slice(0,50),amount:Number(t.amount),note:String(t.note||"").slice(0,100),date:String(t.date||"").slice(0,60)})):[];
+  accounts[name.slice(0,24)]= {balance,history};
+ });
+ if(!Object.keys(accounts).length)accounts.Shaka={balance:0,history:[]};
+ const current=accounts[raw.current]?raw.current:Object.keys(accounts)[0];
+ return{current,profileName:String(raw.profileName||"Shaka").slice(0,30),accounts};
+}
+function walletInit(){
+ let raw=null;
+ try{raw=JSON.parse(localStorage.getItem(WALLET_KEY)||"null");}catch(e){}
+ if(!raw){
+  // Migrasi otomatis dari V2.0 demo sebelumnya bila tersedia.
+  try{const old=JSON.parse(localStorage.getItem("tabunganPelajarV2Demo")||"null");if(old&&old.accounts)raw=old;}catch(e){}
+ }
+ walletData=normalizeWalletData(raw||walletDefaultData());
+ walletSave(false);walletRender();walletLoadProfile();
+}
+function walletCurrent(){return walletData.accounts[walletData.current];}
+function walletMoney(n){return "Rp"+Number(n||0).toLocaleString("id-ID");}
+function walletSave(doRender=true){
+ try{localStorage.setItem(WALLET_KEY,JSON.stringify(walletData));if(doRender)walletRender();return true;}
+ catch(e){alert("Data dompet simulasi gagal disimpan. Periksa ruang penyimpanan browser.");return false;}
+}
+function walletRecord(account,type,amount,note){account.history.unshift({type,amount,note,date:new Date().toLocaleString("id-ID")});account.history=account.history.slice(0,500);}
+function walletRender(){
+ if(!walletData)return;
+ const accountSelect=document.getElementById("walletAccount");if(!accountSelect)return;
+ accountSelect.innerHTML="";
+ Object.keys(walletData.accounts).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;accountSelect.appendChild(option);});
+ accountSelect.value=walletData.current;
+ document.getElementById("walletBalance").textContent=walletMoney(walletCurrent().balance);
+ const recipient=document.getElementById("walletRecipient");recipient.innerHTML="";
+ Object.keys(walletData.accounts).filter(name=>name!==walletData.current).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;recipient.appendChild(option);});
+ if(!recipient.options.length){const option=document.createElement("option");option.value="";option.textContent="Buat akun demo lain dahulu";recipient.appendChild(option);}
+ const history=document.getElementById("walletHistory");history.innerHTML="";
+ if(!walletCurrent().history.length){history.innerHTML='<p class="note">Belum ada transaksi dompet.</p>';}
+ walletCurrent().history.slice(0,30).forEach(t=>{const row=document.createElement("div");row.className="wallet-tx";const left=document.createElement("div");const title=document.createElement("b");title.textContent=t.type;const note=document.createElement("div");note.className="note";note.textContent=t.date+" · "+t.note;left.append(title,note);const amount=document.createElement("b");amount.className=t.amount>=0?"wallet-in":"wallet-out";amount.textContent=(t.amount>=0?"+":"−")+walletMoney(Math.abs(t.amount));row.append(left,amount);history.appendChild(row);});
+ document.getElementById("walletProfileInput").value=walletData.profileName;
+ document.getElementById("walletAvatar").textContent=(walletData.profileName||"S").charAt(0).toUpperCase();
+}
+function walletChangeAccount(){walletData.current=document.getElementById("walletAccount").value;walletSave();}
+function walletShowPanel(id){document.querySelectorAll(".wallet-panel").forEach(panel=>panel.classList.remove("active"));const panel=document.getElementById(id);if(panel)panel.classList.add("active");}
+function walletAmount(id){const amount=Number(document.getElementById(id).value);if(!Number.isSafeInteger(amount)||amount<=0){alert("Masukkan nominal yang benar.");return null;}return amount;}
+function walletVerifyPin(){
+ if(!walletPin){alert("Buat PIN simulasi terlebih dahulu melalui menu PIN.");walletShowPanel("walletPinPanel");return false;}
+ const entered=prompt("Masukkan PIN simulasi 4 angka:");if(entered!==walletPin){alert("PIN tidak cocok.");return false;}return true;
+}
+function walletChangePin(){const pin=prompt("Buat PIN simulasi 4 angka:");if(pin===null)return;if(!/^\d{4}$/.test(pin)){alert("PIN harus tepat 4 angka.");return;}const confirmPin=prompt("Masukkan ulang PIN:");if(confirmPin!==pin){alert("PIN tidak cocok.");return;}walletPin=pin;document.getElementById("walletPinStatus").textContent="PIN aktif selama halaman ini terbuka.";alert("PIN simulasi berhasil dibuat.");}
+function walletDeposit(){if(!walletVerifyPin())return;const amount=walletAmount("walletDepositAmount");if(amount===null)return;if(!Number.isSafeInteger(walletCurrent().balance+amount)){alert("Nominal terlalu besar.");return;}walletCurrent().balance+=amount;walletRecord(walletCurrent(),"Tambah saldo simulasi",amount,"Saldo latihan ditambahkan");if(walletSave()){document.getElementById("walletDepositAmount").value="";alert("Saldo simulasi berhasil ditambahkan.");}}
+function walletWithdraw(){if(!walletVerifyPin())return;const amount=walletAmount("walletWithdrawAmount");if(amount===null)return;if(amount>walletCurrent().balance){alert("Saldo simulasi tidak mencukupi.");return;}walletCurrent().balance-=amount;walletRecord(walletCurrent(),"Tarik saldo simulasi",-amount,"Penarikan latihan");if(walletSave()){document.getElementById("walletWithdrawAmount").value="";alert("Penarikan simulasi berhasil.");}}
+function walletTransfer(){if(!walletVerifyPin())return;const amount=walletAmount("walletTransferAmount");if(amount===null)return;const to=document.getElementById("walletRecipient").value;if(!to||!walletData.accounts[to]||to===walletData.current){alert("Pilih akun demo penerima yang benar.");return;}if(amount>walletCurrent().balance){alert("Saldo simulasi tidak mencukupi.");return;}const note=document.getElementById("walletTransferNote").value.trim().slice(0,60)||"Transfer simulasi";const sender=walletData.current;walletCurrent().balance-=amount;walletData.accounts[to].balance+=amount;walletRecord(walletCurrent(),"Kirim ke "+to,-amount,note);walletRecord(walletData.accounts[to],"Terima dari "+sender,amount,note);if(walletSave()){document.getElementById("walletTransferAmount").value="";document.getElementById("walletTransferNote").value="";alert("Transfer antar akun demo berhasil.");}}
+function walletCreateAccount(){const name=prompt("Nama akun demo baru:");if(!name)return;const clean=name.trim().slice(0,24);if(!clean||walletData.accounts[clean]){alert("Nama kosong atau sudah dipakai.");return;}walletData.accounts[clean]={balance:0,history:[]};walletData.current=clean;walletSave();}
+function walletSaveProfile(){const name=document.getElementById("walletProfileInput").value.trim().slice(0,30);if(!name){alert("Nama tidak boleh kosong.");return;}walletData.profileName=name;walletSave();localStorage.setItem("tpV2ProfileName",name);alert("Profil dompet berhasil disimpan.");}
+function walletLoadProfile(){document.getElementById("walletProfileInput").value=walletData.profileName;document.getElementById("walletAvatar").textContent=(walletData.profileName||"S").charAt(0).toUpperCase();}
+function walletShowQR(){const target=document.getElementById("walletQrCode");target.innerHTML="";if(typeof QRCode==="undefined"){target.textContent="QR tidak dapat dimuat. Periksa koneksi internet.";return;}new QRCode(target,{text:"TABUNGAN-PELAJAR-DEMO:"+walletData.current,width:180,height:180,correctLevel:QRCode.CorrectLevel.H});document.getElementById("walletQrLabel").textContent="Akun demo: "+walletData.current+" · Bukan QR pembayaran.";}
+function walletDownloadQR(){const target=document.getElementById("walletQrCode"),canvas=target.querySelector("canvas"),img=target.querySelector("img");let url=canvas?canvas.toDataURL("image/png"):(img?img.src:"");if(!url){alert("Tampilkan QR terlebih dahulu.");return;}const a=document.createElement("a");a.href=url;a.download="QR-Akun-Demo-Tabungan-Pelajar.png";a.click();}
+function walletRenderNotifications(){const box=document.getElementById("walletNotifications");box.innerHTML="";const items=walletCurrent().history.slice(0,20);if(!items.length){box.textContent="Belum ada notifikasi.";return;}items.forEach(t=>{const line=document.createElement("p");line.className="note";line.textContent="🔔 "+t.type+" · "+t.date+" · "+(t.amount>=0?"+":"−")+walletMoney(Math.abs(t.amount));box.appendChild(line);});}
+function walletReset(){if(!confirm("Hapus semua akun dan transaksi dompet demo? Data tabungan tidak akan dihapus."))return;localStorage.removeItem(WALLET_KEY);localStorage.removeItem("tabunganPelajarV2Demo");walletPin=null;walletInit();alert("Data dompet demo direset. Data tabungan tetap aman.");}
+function walletNavigate(id,button){
+  const showWallet = id === "walletSection";
+
+  document.querySelectorAll("main > section").forEach(section=>{
+    section.style.display =
+      section.id === "walletSection"
+        ? (showWallet ? "" : "none")
+        : (showWallet ? "none" : "");
+  });
+
+  document.querySelectorAll(".wallet-nav button").forEach(b=>{
+    b.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+walletInit();
 render();
+ const walletSection = document.getElementById("walletSection");
+if(walletSection) walletSection.style.display = "none";
+
+document.getElementById("navSavings")?.classList.add("active");
+document.getElementById("navWallet")?.classList.remove("active");
 window.addEventListener("resize",renderChart);
 </script>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", {
+      updateViaCache: "none"
+    })
+    .then(registration => registration.update())
+    .then(() => console.log("Service Worker V2.0 aktif"))
+    .catch(error => console.error("Service Worker gagal:", error));
+  });
+}
+ </script>
 </body>
 </html>
