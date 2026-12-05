@@ -1,1 +1,270 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b52">
+<title>Tabungan Pelajar V2.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7f4;color:#18352a;font-family:Arial,sans-serif}
+header{background:#176b52;color:white;padding:22px 18px 30px;border-radius:0 0 25px 25px}
+header h2{margin:0 0 5px}
+header p{margin:0;font-size:13px;opacity:.85}
+.container{padding:16px;max-width:520px;margin:auto}
+.balance{background:linear-gradient(135deg,#176b52,#24966e);color:white;padding:22px;border-radius:20px;margin-top:-12px;box-shadow:0 6px 18px #176b5225}
+.balance small{opacity:.85}
+.balance h1{font-size:30px;margin:10px 0}
+.balance select{background:#ffffff20;color:white;border:1px solid #ffffff70;padding:9px;border-radius:9px}
+.balance option{color:#18352a}
+.section{font-weight:bold;margin:22px 0 12px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.action{background:white;border:0;border-radius:15px;padding:16px 5px;color:#176b52;font-weight:bold;box-shadow:0 3px 12px #00000008}
+.action span{display:block;font-size:23px;margin-bottom:7px}
+.card{background:white;padding:17px;border-radius:16px;margin-bottom:13px;box-shadow:0 3px 12px #00000008}
+input,select{width:100%;padding:12px;border:1px solid #dce8e0;border-radius:10px;margin:7px 0 12px;font-size:15px;background:white;color:#18352a}
+button.primary{width:100%;background:#176b52;color:white;border:0;padding:13px;border-radius:10px;font-weight:bold;font-size:15px}
+button.secondary{background:#e7f3ec;color:#176b52;border:0;padding:10px 13px;border-radius:9px;font-weight:bold}
+.note{font-size:12px;color:#718078;line-height:1.5}
+.transaction{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #edf1ee;padding:12px 0;font-size:14px}
+.transaction:last-child{border:0}
+.plus{color:#16834e;font-weight:bold}
+.minus{color:#d34b4b;font-weight:bold}
+footer{text-align:center;color:#84938a;font-size:12px;padding:20px}
+a{color:#176b52}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h2>Tabungan Pelajar</h2>
+<p>Dompet digital simulasi · Versi 2.0</p>
+</header>
+
+<div class="container">
+<div class="balance">
+<small>Saldo Dompet Simulasi</small>
+<h1 id="balance">Rp0</h1>
+<label style="font-size:12px">Akun demo:</label><br>
+<select id="account" onchange="changeAccount()"></select>
+</div>
+
+<div class="section">Menu Transaksi</div>
+<div class="actions">
+<button class="action" onclick="show('deposit')"><span>＋</span>Tambah</button>
+<button class="action" onclick="show('withdraw')"><span>↗</span>Tarik</button>
+<button class="action" onclick="show('transfer')"><span>⇄</span>Kirim</button>
+</div>
+
+<div id="deposit" class="card hidden">
+<b>Tambah Saldo Simulasi</b>
+<p class="note">Menambahkan saldo latihan, bukan uang sungguhan.</p>
+<input id="depositAmount" type="number" min="1" placeholder="Nominal (Rp)">
+<button class="primary" onclick="deposit()">Tambah Saldo</button>
+</div>
+
+<div id="withdraw" class="card hidden">
+<b>Tarik Saldo Simulasi</b>
+<input id="withdrawAmount" type="number" min="1" placeholder="Nominal (Rp)">
+<button class="primary" onclick="withdraw()">Tarik Saldo</button>
+</div>
+
+<div id="transfer" class="card hidden">
+<b>Kirim ke Akun Demo</b>
+<p class="note">Pilih akun demo lain yang tersedia di perangkat ini.</p>
+<select id="recipient"></select>
+<input id="transferAmount" type="number" min="1" placeholder="Nominal (Rp)">
+<input id="transferNote" maxlength="60" placeholder="Catatan (opsional)">
+<button class="primary" onclick="transfer()">Kirim Simulasi</button>
+</div>
+
+<div class="card">
+<b>Kelola Akun Demo</b>
+<p class="note">Buat akun latihan tambahan untuk mencoba transfer lokal.</p>
+<button class="secondary" onclick="addAccount()">＋ Buat Akun Demo</button>
+</div>
+
+<div class="section">Riwayat Transaksi</div>
+<div class="card" id="history">
+<p class="note">Belum ada transaksi.</p>
+</div>
+
+<div class="card">
+<b>Keamanan dan Informasi</b>
+<p class="note">Ini adalah aplikasi latihan. Saldo bukan uang sungguhan. Data tersimpan di penyimpanan browser perangkat ini dan bukan rekening bank atau dompet digital resmi.</p>
+<button class="secondary" onclick="resetDemo()">Reset Data Demo</button>
+</div>
+
+<div class="card" style="text-align:center">
+<b>Fitur Tabungan Lama</b>
+<p class="note">Buka aplikasi Tabungan Pelajar V1.4.1 tanpa menghapus data versi lama.</p>
+<a href="./index.html">Buka Tabungan V1.4.1</a>
+</div>
+</div>
+
+<footer>Tabungan Pelajar V2.0 · Mode Simulasi</footer>
+
+<script>
+const KEY="tabunganPelajarV2Demo";
+let data;
+
+function loadData(){
+ try{
+  data=JSON.parse(localStorage.getItem(KEY));
+ }catch(e){data=null}
+ if(!data || !data.accounts){
+  data={
+   current:"Shaka",
+   accounts:{
+    Shaka:{balance:50000,history:[]},
+    Alya:{balance:30000,history:[]}
+   }
+  };
+  save();
+ }
+}
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+}
+function rupiah(n){
+ return new Intl.NumberFormat("id-ID",{
+  style:"currency",currency:"IDR",
+  maximumFractionDigits:0
+ }).format(n);
+}
+function current(){
+ return data.accounts[data.current];
+}
+function render(){
+ const select=document.getElementById("account");
+ select.innerHTML="";
+ Object.keys(data.accounts).forEach(name=>{
+  let o=document.createElement("option");
+  o.value=name;o.textContent=name;
+  select.appendChild(o);
+ });
+ select.value=data.current;
+ document.getElementById("balance").textContent=rupiah(current().balance);
+ renderRecipients();
+ renderHistory();
+}
+function changeAccount(){
+ data.current=document.getElementById("account").value;
+ save();render();
+}
+function show(id){
+ ["deposit","withdraw","transfer"].forEach(x=>{
+  document.getElementById(x).classList.add("hidden");
+ });
+ document.getElementById(id).classList.remove("hidden");
+}
+function amount(id){
+ const n=Number(document.getElementById(id).value);
+ if(!Number.isSafeInteger(n)||n<=0){
+  alert("Masukkan nominal yang benar.");
+  return null;
+ }
+ return n;
+}
+function record(name,type,amount,note){
+ name.history.unshift({
+  type,amount,note,
+  date:new Date().toLocaleString("id-ID")
+ });
+}
+function deposit(){
+ const n=amount("depositAmount");if(n===null)return;
+ current().balance+=n;
+ record(current(),"Tambah saldo",n,"Saldo simulasi ditambahkan");
+ save();render();
+ document.getElementById("depositAmount").value="";
+ alert("Saldo simulasi berhasil ditambahkan.");
+}
+function withdraw(){
+ const n=amount("withdrawAmount");if(n===null)return;
+ if(n>current().balance){
+  alert("Saldo simulasi tidak mencukupi.");return;
+ }
+ current().balance-=n;
+ record(current(),"Tarik saldo",-n,"Penarikan simulasi");
+ save();render();
+ document.getElementById("withdrawAmount").value="";
+ alert("Penarikan simulasi berhasil.");
+}
+function renderRecipients(){
+ const s=document.getElementById("recipient");
+ s.innerHTML="";
+ Object.keys(data.accounts).filter(x=>x!==data.current).forEach(name=>{
+  let o=document.createElement("option");
+  o.value=name;o.textContent=name;s.appendChild(o);
+ });
+ if(!s.options.length){
+  let o=document.createElement("option");
+  o.textContent="Buat akun demo lain dahulu";
+  s.appendChild(o);
+ }
+}
+function transfer(){
+ const n=amount("transferAmount");if(n===null)return;
+ const to=document.getElementById("recipient").value;
+ if(!data.accounts[to]||to===data.current){
+  alert("Pilih akun penerima yang benar.");return;
+ }
+ if(n>current().balance){
+  alert("Saldo simulasi tidak mencukupi.");return;
+ }
+ const note=document.getElementById("transferNote").value.trim()||"Transfer simulasi";
+ current().balance-=n;
+ data.accounts[to].balance+=n;
+ record(current(),"Kirim ke "+to,-n,note);
+ record(data.accounts[to],"Terima dari "+data.current,n,note);
+ save();render();
+ document.getElementById("transferAmount").value="";
+ document.getElementById("transferNote").value="";
+ alert("Transfer simulasi berhasil.");
+}
+function renderHistory(){
+ const box=document.getElementById("history");
+ const items=current().history;
+ box.innerHTML="";
+ if(!items.length){
+  box.innerHTML='<p class="note">Belum ada transaksi.</p>';return;
+ }
+ items.slice(0,30).forEach(t=>{
+  const row=document.createElement("div");
+  row.className="transaction";
+  const left=document.createElement("div");
+  const title=document.createElement("b");
+  title.textContent=t.type;
+  const date=document.createElement("div");
+  date.className="note";date.textContent=t.date+" · "+t.note;
+  left.append(title,date);
+  const right=document.createElement("b");
+  right.className=t.amount>=0?"plus":"minus";
+  right.textContent=(t.amount>=0?"+":"−")+rupiah(Math.abs(t.amount));
+  row.append(left,right);box.append(row);
+ });
+}
+function addAccount(){
+ const name=prompt("Masukkan nama akun demo baru:");
+ if(!name)return;
+ const clean=name.trim().slice(0,24);
+ if(!clean||data.accounts[clean]){
+  alert("Nama kosong atau sudah digunakan.");return;
+ }
+ data.accounts[clean]={balance:0,history:[]};
+ data.current=clean;
+ save();render();
+ alert("Akun demo berhasil dibuat.");
+}
+function resetDemo(){
+ if(!confirm("Hapus seluruh akun dan transaksi demo di browser ini?"))return;
+ localStorage.removeItem(KEY);
+ loadData();render();
+}
+loadData();render();
+</script>
+</body>
+</html>
+
