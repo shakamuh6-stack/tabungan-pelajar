@@ -131,26 +131,23 @@ body.dark .wallet-tx{border-color:#405347}
  </div>  
  <p>Dompet simulasi dan tabungan dalam satu aplikasi!</p>  
 </header>  
-<main>  <section class="card" id="walletSection">  
- <div class="row"><div><span class="tag">DOMPET DIGITAL SIMULASI</span><h2 style="margin:10px 0 3px">💚 Dompet Saya</h2><p class="note" style="margin:0">Saldo latihan, bukan uang sungguhan.</p></div><div id="walletAvatar" style="width:48px;height:48px;border-radius:50%;background:#176b52;color:white;display:grid;place-items:center;font-size:21px;font-weight:bold">S</div></div>  
- <div class="wallet-balance"><small>Saldo Dompet Simulasi</small><h2 id="walletBalance">Rp0</h2><label class="note" style="color:#fff">Akun demo</label><select id="walletAccount" onchange="walletChangeAccount()"></select></div>  
- <div class="wallet-actions">  
-  <button class="wallet-action" onclick="walletShowPanel('walletDepositPanel')"><span>＋</span>Tambah</button>  
-  <button class="wallet-action" onclick="walletShowPanel('walletWithdrawPanel')"><span>↗</span>Tarik</button>  
-  <button class="wallet-action" onclick="walletShowPanel('walletTransferPanel')"><span>⇄</span>Kirim</button>  
- </div>  
- <div class="wallet-panel" id="walletDepositPanel"><b>Tambah Saldo Simulasi</b><p class="note">Saldo latihan akan ditambahkan ke akun demo ini.</p><input id="walletDepositAmount" type="number" min="1" step="1" placeholder="Nominal (Rp)"><button class="primary" onclick="walletDeposit()">Tambah Saldo</button></div>  
- <div class="wallet-panel" id="walletWithdrawPanel"><b>Tarik Saldo Simulasi</b><input id="walletWithdrawAmount" type="number" min="1" step="1" placeholder="Nominal (Rp)"><button class="primary" onclick="walletWithdraw()">Tarik Saldo</button></div>  
- <div class="wallet-panel" id="walletTransferPanel"><b>Kirim ke Akun Demo</b><p class="note">Transfer hanya antar akun demo di browser/perangkat ini.</p><select id="walletRecipient"></select><input id="walletTransferAmount" type="number" min="1" step="1" placeholder="Nominal (Rp)"><input id="walletTransferNote" maxlength="60" placeholder="Catatan (opsional)"><button class="primary" onclick="walletTransfer()">Kirim Simulasi</button></div>  
- <div class="wallet-panel" id="walletQrPanel"><b>▦ QR Code Akun Demo</b><p class="note">QR ini hanya identitas akun simulasi, bukan kode pembayaran.</p><div id="walletQrCode" style="display:inline-block;background:white;padding:10px;margin:8px 0"></div><p class="note" id="walletQrLabel"></p><button class="secondary" onclick="walletDownloadQR()">Unduh QR</button></div>  
- <div class="wallet-panel" id="walletPinPanel"><b>🔐 PIN Keamanan Simulasi</b><p class="note">PIN hanya untuk latihan di sesi halaman ini. Jangan gunakan PIN asli.</p><button class="secondary" onclick="walletChangePin()">Buat / Ganti PIN</button><p class="note" id="walletPinStatus">PIN belum dibuat untuk sesi ini.</p></div>  
- <div class="wallet-panel" id="walletNotifyPanel"><b>🔔 Notifikasi Dompet</b><div id="walletNotifications" class="note">Belum ada transaksi.</div></div>  
- <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="secondary" style="width:auto" onclick="walletShowPanel('walletQrPanel');walletShowQR()">▦ QR Akun</button><button class="secondary" style="width:auto" onclick="walletShowPanel('walletPinPanel')">🔐 PIN</button><button class="secondary" style="width:auto" onclick="walletShowPanel('walletNotifyPanel');walletRenderNotifications()">🔔 Notifikasi</button></div>  
- <h2 style="margin-top:20px">👤 Profil Dompet</h2><div class="row"><input id="walletProfileInput" maxlength="30" placeholder="Nama pengguna" style="margin-bottom:0"><button class="secondary" style="width:auto;white-space:nowrap" onclick="walletSaveProfile()">Simpan</button></div>  
- <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="secondary" style="width:auto" onclick="walletCreateAccount()">＋ Akun Demo</button><b>Riwayat Dompet</b><button class="danger" style="width:auto" onclick="walletReset()">Reset Demo</button></div>  
- <div id="walletHistory"><p class="note">Belum ada transaksi.</p></div>  
- <p class="note" style="margin-top:12px">PENTING: fitur dompet ini sepenuhnya simulasi. Tidak terhubung ke bank, QRIS, DANA, atau jaringan pembayaran dan tidak dapat mengirim uang sungguhan.</p>  
-</section>  <section class="card" id="savingsStart">  
+  <main>
+<section class="card" id="walletSection">
+  <div style="text-align:center;padding:35px 15px">
+    <div style="font-size:65px">💚</div>
+    <h2 style="font-size:23px">Dompet Digital</h2>
+    <div style="display:inline-block;background:#fff3cd;color:#856404;padding:8px 16px;border-radius:20px;font-weight:bold;margin:12px 0">
+      COMING SOON
+    </div>
+    <h3>Segera Hadir!</h3>
+    <p class="note">
+      Fitur Dompet Digital sedang dalam tahap pengembangan.
+      Transfer uang sungguhan belum tersedia.
+    </p>
+  </div>
+</section>
+
+<section class="card" id="savingsStart">
  <div class="row"><span class="label">TOTAL TABUNGAN</span><span id="percent">0%</span></div>  
  <div class="amount" id="total">Rp0</div><div class="label" id="targetLabel">Target: Rp1.000</div>  
  <div class="track"><div class="fill" id="bar"></div></div>  
