@@ -453,6 +453,15 @@ function verifyDemoPin(){
  
 loadData();render();loadProfile();
 </script>
+ 
+<nav style="position:fixed;bottom:0;left:0;right:0;background:white;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 4px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #00000012;z-index:999;text-align:center">
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="border:0;background:none;color:#176b52;font-weight:bold">⌂<br><small>Beranda</small></button>
+  <button onclick="location.href='./index.html'" style="border:0;background:none;color:#176b52;font-weight:bold">🐷<br><small>Tabungan</small></button>
+  <button onclick="document.getElementById('history').scrollIntoView({behavior:'smooth'})" style="border:0;background:none;color:#176b52;font-weight:bold">↔<br><small>Transaksi</small></button>
+  <button onclick="document.getElementById('profileAvatar').scrollIntoView({behavior:'smooth'})" style="border:0;background:none;color:#176b52;font-weight:bold">👤<br><small>Profil</small></button>
+</nav>
+<div style="height:75px"></div>
+ 
 </body>
 </html>
 
