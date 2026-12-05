@@ -134,8 +134,7 @@ body.dark .wallet-tx{border-color:#405347}
   <main>
 <section class="card" id="walletSection">
   <div style="text-align:center;padding:35px 15px">
-    <div style="font-size:65px">💚</div>
-    <h2 style="font-size:23px">Dompet Digital</h2>
+    <h2>Dompet Digital</h2>
     <div style="display:inline-block;background:#fff3cd;color:#856404;padding:8px 16px;border-radius:20px;font-weight:bold;margin:12px 0">
       COMING SOON
     </div>
@@ -201,7 +200,10 @@ body.dark .wallet-tx{border-color:#405347}
 </section>
 <section class="card"><div id="motivation" class="note">🌱 Mulai menabung hari ini!</div><button class="secondary" onclick="shareData()">Bagikan Ringkasan</button><button class="danger" onclick="resetData()">Reset Semua Tabungan</button></section>
 </main>
-<nav class="wallet-nav"><button id="navWallet" class="active" onclick="walletNavigate('walletSection',this)">💚 Dompet</button><button id="navSavings" onclick="walletNavigate('savingsStart',this)">🐷 Tabungan</button></nav>
+<nav class="wallet-nav">
+  <button id="navSavings" class="active" onclick="walletNavigate('savingsStart',this)">Tabungan</button>
+  <button id="navWallet" onclick="walletNavigate('walletSection',this)">Dompet</button>
+</nav>
 <div id="shareModal" class="modal"><div class="modal-box"><h2>📤 Bagikan Ringkasan</h2><textarea id="shareText" readonly></textarea><p id="shareStatus" class="note"></p><div class="modal-actions"><button class="primary" onclick="copySummary()">Salin</button><button class="danger" onclick="closeShare()">Tutup</button></div></div></div>
 <div id="resetModal" class="modal"><div class="modal-box"><h2>⚠️ Reset Semua Tabungan?</h2><p>Saldo dan seluruh riwayat setoran akan dihapus. Target dan pengaturan tetap disimpan.</p><div class="modal-actions"><button class="danger" onclick="confirmReset()">Ya, Reset</button><button class="secondary" onclick="closeReset()">Batal</button></div></div></div>
 <div id="confetti"></div>
@@ -458,7 +460,23 @@ function walletShowQR(){const target=document.getElementById("walletQrCode");tar
 function walletDownloadQR(){const target=document.getElementById("walletQrCode"),canvas=target.querySelector("canvas"),img=target.querySelector("img");let url=canvas?canvas.toDataURL("image/png"):(img?img.src:"");if(!url){alert("Tampilkan QR terlebih dahulu.");return;}const a=document.createElement("a");a.href=url;a.download="QR-Akun-Demo-Tabungan-Pelajar.png";a.click();}
 function walletRenderNotifications(){const box=document.getElementById("walletNotifications");box.innerHTML="";const items=walletCurrent().history.slice(0,20);if(!items.length){box.textContent="Belum ada notifikasi.";return;}items.forEach(t=>{const line=document.createElement("p");line.className="note";line.textContent="🔔 "+t.type+" · "+t.date+" · "+(t.amount>=0?"+":"−")+walletMoney(Math.abs(t.amount));box.appendChild(line);});}
 function walletReset(){if(!confirm("Hapus semua akun dan transaksi dompet demo? Data tabungan tidak akan dihapus."))return;localStorage.removeItem(WALLET_KEY);localStorage.removeItem("tabunganPelajarV2Demo");walletPin=null;walletInit();alert("Data dompet demo direset. Data tabungan tetap aman.");}
-function walletNavigate(id,button){const target=document.getElementById(id);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});document.querySelectorAll(".wallet-nav button").forEach(b=>b.classList.remove("active"));button.classList.add("active");}
+function walletNavigate(id,button){
+  const showWallet = id === "walletSection";
+
+  document.querySelectorAll("main > section").forEach(section=>{
+    section.style.display =
+      section.id === "walletSection"
+        ? (showWallet ? "" : "none")
+        : (showWallet ? "none" : "");
+  });
+
+  document.querySelectorAll(".wallet-nav button").forEach(b=>{
+    b.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 
 walletInit();
 render();
