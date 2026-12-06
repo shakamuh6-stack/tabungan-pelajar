@@ -550,9 +550,9 @@ function walletNavigate(id,button){
 
 walletInit();
 render();
- const walletSection = document.getElementById("walletSection");
-if(walletSection) walletSection.style.display = "none";
 
+const walletSection = document.getElementById("walletSection");
+if (walletSection) walletSection.style.display = "none";
 document.getElementById("navSavings")?.classList.add("active");
 document.getElementById("navWallet")?.classList.remove("active");
 window.addEventListener("resize",renderChart);
