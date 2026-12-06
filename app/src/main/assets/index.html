@@ -444,4 +444,238 @@ function restoreData(){
 async function shareData(){
  const summary="TABUNGAN PELAJAR V2.0\nNama: "+(data.profileName||"Pengguna")+"\nTujuan: "+data.goalName+"\nTotal: "+money(totalMoney())+"\nTarget: "+money(data.target)+"\nTarget Harian: "+money(data.dailyTarget)+"\nTransaksi: "+data.transactions.length;
  if(navigator.share){try{await navigator.share({title:"Tabungan Pelajar",text:summary});return;}catch(e){if(e.name==="AbortError")return;}}
- document.getElementById("shareText").value=summary;document.getElementById("shareStatus").textContent="";document.getElementById("shareModal").style.di
+ document.getElementById("shareText").value=summary;document.getElementById("shareStatus").textContent="";document.getElementById("shareModal").style.display="flex";
+}
+async function copySummary(){
+ const area=document.getElementById("shareText"),status=document.getElementById("shareStatus");
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(area.value);}else{area.focus();area.select();if(!document.execCommand("copy"))throw new Error("Copy gagal");}status.textContent="Ringkasan berhasil disalin!";}
+ catch(e){status.textContent="Tekan lama teks di atas lalu pilih Salin.";}
+}
+function closeShare(){document.getElementById("shareModal").style.display="none";}
+function resetData(){document.getElementById("resetModal").style.display="flex";}
+function closeReset(){document.getElementById("resetModal").style.display="none";}
+function confirmReset(){
+ const previous=data.transactions;data.transactions=[];
+ if(!save()){data.transactions=previous;render();return;}
+ try{localStorage.removeItem(OLD_KEY);}catch(e){}
+ closeReset();alert("Semua tabungan berhasil direset!");
+}
+
+/* DOMPET DIGITAL SIMULASI V2.0 — penyimpanan terpisah dari data tabungan */
+const WALLET_KEY="tabunganPelajarWalletV20";
+let walletData=null;
+let walletPin=null; // hanya berlaku selama halaman terbuka
+function walletDefaultData(){return{current:"Shaka",profileName:localStorage.getItem("tpV2ProfileName")||"Shaka",accounts:{Shaka:{balance:50000,history:[]},Alya:{balance:30000,history:[]}}};}
+function normalizeWalletData(raw){
+ if(!raw||typeof raw!=="object"||!raw.accounts||typeof raw.accounts!=="object")return walletDefaultData();
+ const accounts={};
+ Object.keys(raw.accounts).slice(0,30).forEach(name=>{
+  const a=raw.accounts[name];if(!a||typeof a!=="object")return;
+  const balance=Number(a.balance);if(!Number.isSafeInteger(balance)||balance<0)return;
+  const history=Array.isArray(a.history)?a.history.slice(0,500).filter(t=>t&&typeof t.type==="string"&&Number.isSafeInteger(Number(t.amount))).map(t=>({type:String(t.type).slice(0,50),amount:Number(t.amount),note:String(t.note||"").slice(0,100),date:String(t.date||"").slice(0,60)})):[];
+  accounts[name.slice(0,24)]= {balance,history};
+ });
+ if(!Object.keys(accounts).length)accounts.Shaka={balance:0,history:[]};
+ const current=accounts[raw.current]?raw.current:Object.keys(accounts)[0];
+ return{current,profileName:String(raw.profileName||"Shaka").slice(0,30),accounts};
+}
+function walletInit(){
+ let raw=null;
+ try{raw=JSON.parse(localStorage.getItem(WALLET_KEY)||"null");}catch(e){}
+ if(!raw){
+  // Migrasi otomatis dari V2.0 demo sebelumnya bila tersedia.
+  try{const old=JSON.parse(localStorage.getItem("tabunganPelajarV2Demo")||"null");if(old&&old.accounts)raw=old;}catch(e){}
+ }
+ walletData=normalizeWalletData(raw||walletDefaultData());
+ walletSave(false);walletRender();walletLoadProfile();
+}
+function walletCurrent(){return walletData.accounts[walletData.current];}
+function walletMoney(n){return "Rp"+Number(n||0).toLocaleString("id-ID");}
+function walletSave(doRender=true){
+ try{localStorage.setItem(WALLET_KEY,JSON.stringify(walletData));if(doRender)walletRender();return true;}
+ catch(e){alert("Data dompet simulasi gagal disimpan. Periksa ruang penyimpanan browser.");return false;}
+}
+function walletRecord(account,type,amount,note){account.history.unshift({type,amount,note,date:new Date().toLocaleString("id-ID")});account.history=account.history.slice(0,500);}
+function walletRender(){
+ if(!walletData)return;
+ const accountSelect=document.getElementById("walletAccount");if(!accountSelect)return;
+ accountSelect.innerHTML="";
+ Object.keys(walletData.accounts).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;accountSelect.appendChild(option);});
+ accountSelect.value=walletData.current;
+ document.getElementById("walletBalance").textContent=walletMoney(walletCurrent().balance);
+ const recipient=document.getElementById("walletRecipient");recipient.innerHTML="";
+ Object.keys(walletData.accounts).filter(name=>name!==walletData.current).forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;recipient.appendChild(option);});
+ if(!recipient.options.length){const option=document.createElement("option");option.value="";option.textContent="Buat akun demo lain dahulu";recipient.appendChild(option);}
+ const history=document.getElementById("walletHistory");history.innerHTML="";
+ if(!walletCurrent().history.length){history.innerHTML='<p class="note">Belum ada transaksi dompet.</p>';}
+ walletCurrent().history.slice(0,30).forEach(t=>{const row=document.createElement("div");row.className="wallet-tx";const left=document.createElement("div");const title=document.createElement("b");title.textContent=t.type;const note=document.createElement("div");note.className="note";note.textContent=t.date+" · "+t.note;left.append(title,note);const amount=document.createElement("b");amount.className=t.amount>=0?"wallet-in":"wallet-out";amount.textContent=(t.amount>=0?"+":"−")+walletMoney(Math.abs(t.amount));row.append(left,amount);history.appendChild(row);});
+ document.getElementById("walletProfileInput").value=walletData.profileName;
+ document.getElementById("walletAvatar").textContent=(walletData.profileName||"S").charAt(0).toUpperCase();
+}
+function walletChangeAccount(){walletData.current=document.getElementById("walletAccount").value;walletSave();}
+function walletShowPanel(id){document.querySelectorAll(".wallet-panel").forEach(panel=>panel.classList.remove("active"));const panel=document.getElementById(id);if(panel)panel.classList.add("active");}
+function walletAmount(id){const amount=Number(document.getElementById(id).value);if(!Number.isSafeInteger(amount)||amount<=0){alert("Masukkan nominal yang benar.");return null;}return amount;}
+function walletVerifyPin(){
+ if(!walletPin){alert("Buat PIN simulasi terlebih dahulu melalui menu PIN.");walletShowPanel("walletPinPanel");return false;}
+ const entered=prompt("Masukkan PIN simulasi 4 angka:");if(entered!==walletPin){alert("PIN tidak cocok.");return false;}return true;
+}
+function walletChangePin(){const pin=prompt("Buat PIN simulasi 4 angka:");if(pin===null)return;if(!/^\d{4}$/.test(pin)){alert("PIN harus tepat 4 angka.");return;}const confirmPin=prompt("Masukkan ulang PIN:");if(confirmPin!==pin){alert("PIN tidak cocok.");return;}walletPin=pin;document.getElementById("walletPinStatus").textContent="PIN aktif selama halaman ini terbuka.";alert("PIN simulasi berhasil dibuat.");}
+function walletDeposit(){if(!walletVerifyPin())return;const amount=walletAmount("walletDepositAmount");if(amount===null)return;if(!Number.isSafeInteger(walletCurrent().balance+amount)){alert("Nominal terlalu besar.");return;}walletCurrent().balance+=amount;walletRecord(walletCurrent(),"Tambah saldo simulasi",amount,"Saldo latihan ditambahkan");if(walletSave()){document.getElementById("walletDepositAmount").value="";alert("Saldo simulasi berhasil ditambahkan.");}}
+function walletWithdraw(){if(!walletVerifyPin())return;const amount=walletAmount("walletWithdrawAmount");if(amount===null)return;if(amount>walletCurrent().balance){alert("Saldo simulasi tidak mencukupi.");return;}walletCurrent().balance-=amount;walletRecord(walletCurrent(),"Tarik saldo simulasi",-amount,"Penarikan latihan");if(walletSave()){document.getElementById("walletWithdrawAmount").value="";alert("Penarikan simulasi berhasil.");}}
+function walletTransfer(){if(!walletVerifyPin())return;const amount=walletAmount("walletTransferAmount");if(amount===null)return;const to=document.getElementById("walletRecipient").value;if(!to||!walletData.accounts[to]||to===walletData.current){alert("Pilih akun demo penerima yang benar.");return;}if(amount>walletCurrent().balance){alert("Saldo simulasi tidak mencukupi.");return;}const note=document.getElementById("walletTransferNote").value.trim().slice(0,60)||"Transfer simulasi";const sender=walletData.current;walletCurrent().balance-=amount;walletData.accounts[to].balance+=amount;walletRecord(walletCurrent(),"Kirim ke "+to,-amount,note);walletRecord(walletData.accounts[to],"Terima dari "+sender,amount,note);if(walletSave()){document.getElementById("walletTransferAmount").value="";document.getElementById("walletTransferNote").value="";alert("Transfer antar akun demo berhasil.");}}
+function walletCreateAccount(){const name=prompt("Nama akun demo baru:");if(!name)return;const clean=name.trim().slice(0,24);if(!clean||walletData.accounts[clean]){alert("Nama kosong atau sudah dipakai.");return;}walletData.accounts[clean]={balance:0,history:[]};walletData.current=clean;walletSave();}
+function walletSaveProfile(){const name=document.getElementById("walletProfileInput").value.trim().slice(0,30);if(!name){alert("Nama tidak boleh kosong.");return;}walletData.profileName=name;walletSave();localStorage.setItem("tpV2ProfileName",name);alert("Profil dompet berhasil disimpan.");}
+function walletLoadProfile(){document.getElementById("walletProfileInput").value=walletData.profileName;document.getElementById("walletAvatar").textContent=(walletData.profileName||"S").charAt(0).toUpperCase();}
+function walletShowQR(){const target=document.getElementById("walletQrCode");target.innerHTML="";if(typeof QRCode==="undefined"){target.textContent="QR tidak dapat dimuat. Periksa koneksi internet.";return;}new QRCode(target,{text:"TABUNGAN-PELAJAR-DEMO:"+walletData.current,width:180,height:180,correctLevel:QRCode.CorrectLevel.H});document.getElementById("walletQrLabel").textContent="Akun demo: "+walletData.current+" · Bukan QR pembayaran.";}
+function walletDownloadQR(){const target=document.getElementById("walletQrCode"),canvas=target.querySelector("canvas"),img=target.querySelector("img");let url=canvas?canvas.toDataURL("image/png"):(img?img.src:"");if(!url){alert("Tampilkan QR terlebih dahulu.");return;}const a=document.createElement("a");a.href=url;a.download="QR-Akun-Demo-Tabungan-Pelajar.png";a.click();}
+function walletRenderNotifications(){const box=document.getElementById("walletNotifications");box.innerHTML="";const items=walletCurrent().history.slice(0,20);if(!items.length){box.textContent="Belum ada notifikasi.";return;}items.forEach(t=>{const line=document.createElement("p");line.className="note";line.textContent="🔔 "+t.type+" · "+t.date+" · "+(t.amount>=0?"+":"−")+walletMoney(Math.abs(t.amount));box.appendChild(line);});}
+function walletReset(){if(!confirm("Hapus semua akun dan transaksi dompet demo? Data tabungan tidak akan dihapus."))return;localStorage.removeItem(WALLET_KEY);localStorage.removeItem("tabunganPelajarV2Demo");walletPin=null;walletInit();alert("Data dompet demo direset. Data tabungan tetap aman.");}
+function walletNavigate(id,button){
+  const showWallet = id === "walletSection";
+
+  document.querySelectorAll("main > section").forEach(section=>{
+    section.style.display =
+      section.id === "walletSection"
+        ? (showWallet ? "" : "none")
+        : (showWallet ? "none" : "");
+  });
+
+  document.querySelectorAll(".wallet-nav button").forEach(b=>{
+    b.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+walletInit();
+render();
+ const walletSection = document.getElementById("walletSection");
+if(walletSection) walletSection.style.display = "none";
+
+document.getElementById("navSavings")?.classList.add("active");
+document.getElementById("navWallet")?.classList.remove("active");
+window.addEventListener("resize",renderChart);
+</script>
+ <script>
+  const APP_PIN_KEY = "tabunganPelajarAppPinV1";
+
+async function appPinHash(pin, salt) {
+  const data = new TextEncoder().encode(salt + ":" + pin);
+  const hash = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hash))
+    .map(b => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function appPinRead() {
+  try {
+    return JSON.parse(localStorage.getItem(APP_PIN_KEY) || "null");
+  } catch {
+    return null;
+  }
+}
+
+function appPinValid(pin) {
+  return /^\d{6}$/.test(pin);
+}
+
+async function appPinChange() {
+  const current = appPinRead();
+
+  if (current) {
+    const oldPin = prompt("Masukkan PIN lama:");
+    if (oldPin === null) return;
+
+    const oldHash = await appPinHash(oldPin, current.salt);
+    if (oldHash !== current.hash) {
+      alert("PIN lama tidak cocok.");
+      return;
+    }
+  }
+
+  const pin = prompt("Buat PIN baru 6 angka:");
+  if (pin === null) return;
+
+  if (!appPinValid(pin)) {
+    alert("PIN harus tepat 6 angka.");
+    return;
+  }
+
+  const confirmPin = prompt("Masukkan ulang PIN baru:");
+  if (confirmPin !== pin) {
+    alert("PIN tidak cocok.");
+    return;
+  }
+
+  const salt = Array.from(
+  crypto.getRandomValues(new Uint8Array(16)),
+  b => b.toString(16).padStart(2, "0")
+).join("");
+  const hash = await appPinHash(pin, salt);
+
+  localStorage.setItem(APP_PIN_KEY, JSON.stringify({
+    salt,
+    hash
+  }));
+
+  document.getElementById("appPinSettingStatus").textContent =
+    "PIN sudah aktif.";
+
+  alert("PIN berhasil disimpan!");
+  appPinInit();
+}
+
+async function appPinSubmit() {
+  const pin = document.getElementById("appPinInput").value;
+  const saved = appPinRead();
+
+  if (!saved || !appPinValid(pin)) {
+    document.getElementById("appPinStatus").textContent =
+      "Masukkan PIN 6 angka yang benar.";
+    return;
+  }
+
+  const hash = await appPinHash(pin, saved.salt);
+
+  if (hash !== saved.hash) {
+    document.getElementById("appPinStatus").textContent =
+      "PIN salah. Coba lagi.";
+    return;
+  }
+
+  document.getElementById("appPinGate").style.display = "none";
+}
+  function appPinInit() {
+  const saved = appPinRead();
+
+  if (saved) {
+    document.getElementById("appPinGate").style.display = "flex";
+    document.getElementById("appPinInput").focus();
+  } else {
+    document.getElementById("appPinGate").style.display = "none";
+  }
+
+  const status = document.getElementById("appPinSettingStatus");
+  if (status) {
+    status.textContent = saved ? "PIN sudah aktif." : "PIN belum diatur.";
+  }
+}
+
+appPinInit();
+  document.getElementById("appPinInput").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") appPinSubmit();
+});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", {
+      updateViaCache: "none"
+    })
+    .then(registration => registration.update())
+    .then(() => console.log("Service Worker V2.0 aktif"))
+    .catch(error => console.error("Service Worker gagal:", error));
+  });
+}
+ </script>
+</body>
+</html>
