@@ -271,4 +271,177 @@ body.dark #appPinGate .pin-box {
 <section class="card"><div id="motivation" class="note">🌱 Mulai menabung hari ini!</div><button class="secondary" onclick="shareData()">Bagikan Ringkasan</button><button class="danger" onclick="resetData()">Reset Semua Tabungan</button></section>
 </main>
 <nav class="wallet-nav">
- 
+ <button id="navSavings" class="active" onclick="walletNavigate('savingsStart',this)">Tabungan</button>
+  <button id="navWallet" onclick="walletNavigate('walletSection',this)">Dompet</button>
+</nav>
+<div id="shareModal" class="modal"><div class="modal-box"><h2>📤 Bagikan Ringkasan</h2><textarea id="shareText" readonly></textarea><p id="shareStatus" class="note"></p><div class="modal-actions"><button class="primary" onclick="copySummary()">Salin</button><button class="danger" onclick="closeShare()">Tutup</button></div></div></div>
+<div id="resetModal" class="modal"><div class="modal-box"><h2>⚠️ Reset Semua Tabungan?</h2><p>Saldo dan seluruh riwayat setoran akan dihapus. Target dan pengaturan tetap disimpan.</p><div class="modal-actions"><button class="danger" onclick="confirmReset()">Ya, Reset</button><button class="secondary" onclick="closeReset()">Batal</button></div></div></div>
+<div id="confetti"></div>
+<script>
+"use strict";
+const KEY="tabunganPelajarV11",OLD_KEY="tabunganDays",MAX_TRANSACTIONS=10000;
+const themeImages={green:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200",anime:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200",football:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200",aesthetic:"https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1200",dark:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200"};
+const themeDescriptions={green:"Tema hijau alami.",anime:"Tema bernuansa fantasi.",football:"Tema sepak bola.",aesthetic:"Tema tanaman dan alam.",dark:"Tema gelap dengan langit malam."};
+
+function validDate(value){if(typeof value!=="string"&&typeof value!=="number")return false;const d=new Date(value);return Number.isFinite(d.getTime())&&d.getTime()>0;}
+function cleanText(value,max,fallback=""){return typeof value==="string"?value.trim().slice(0,max):fallback;}
+function defaultData(){return{target:1000,goalName:"Tabungan Saya",profileName:"",transactions:[],theme:"green",sound:true,confetti:true,sticker:true,dailyTarget:0};}
+function normalizeTransaction(t,index){
+ if(!t||typeof t!=="object")return null;
+ const amount=Number(t.amount);if(!Number.isSafeInteger(amount)||amount<1000||!validDate(t.date))return null;
+ return{id:cleanText(String(t.id??("tx-"+index)),80,"tx-"+index),amount,note:cleanText(t.note,60,"Setoran tabungan")||"Setoran tabungan",date:new Date(t.date).toISOString()};
+}
+function normalizeData(raw){
+ const base=defaultData();if(!raw||typeof raw!=="object")return base;
+ const target=Number(raw.target),dailyTarget=Number(raw.dailyTarget);
+ const transactions=Array.isArray(raw.transactions)?raw.transactions.slice(0,MAX_TRANSACTIONS).map(normalizeTransaction).filter(Boolean):[];
+ return{target:Number.isSafeInteger(target)&&target>=1000?target:base.target,goalName:cleanText(raw.goalName,40,base.goalName)||base.goalName,profileName:cleanText(raw.profileName,30,""),transactions,theme:Object.prototype.hasOwnProperty.call(themeImages,raw.theme)?raw.theme:"green",sound:raw.sound!==false,confetti:raw.confetti!==false,sticker:raw.sticker!==false,dailyTarget:Number.isSafeInteger(dailyTarget)&&dailyTarget>=0?dailyTarget:0};
+}
+function loadData(){
+ try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.transactions))return normalizeData(parsed);}}catch(e){console.warn("Data utama tidak dapat dibaca:",e);}
+ try{const old=JSON.parse(localStorage.getItem(OLD_KEY)||"[]");if(Array.isArray(old)&&old.length){const migrated=defaultData();migrated.transactions=old.slice(0,MAX_TRANSACTIONS).map((day,index)=>({id:"legacy-"+index,amount:10000,note:"Migrasi tabungan lama - Hari "+String(day).slice(0,30),date:new Date().toISOString()}));return migrated;}}catch(e){console.warn("Data lama tidak dapat dibaca:",e);}
+ return defaultData();
+}
+let data=loadData();
+function money(n){return"Rp"+(Number(n)||0).toLocaleString("id-ID");}
+function totalMoney(){return data.transactions.reduce((sum,t)=>sum+t.amount,0);}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(data));render();return true;}
+ catch(e){alert("Data gagal disimpan. Penyimpanan mungkin penuh atau tidak tersedia. Buat backup data dan coba lagi.");console.error("Gagal menyimpan:",e);return false;}
+}
+function dateKey(date){const d=new Date(date);if(!Number.isFinite(d.getTime()))return"";return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function parseKey(key){const p=key.split("-").map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function getDailyTotals(){const result={};data.transactions.forEach(t=>{const key=dateKey(t.date);if(key)result[key]=(result[key]||0)+t.amount;});return result;}
+function getTodayTotal(){return getDailyTotals()[dateKey(new Date())]||0;}
+
+function toggleSettings(){document.getElementById("settingsCard").classList.toggle("active");}
+function openSettings(id){document.querySelectorAll(".settings-panel").forEach(p=>p.classList.remove("active"));const panel=document.getElementById(id);if(panel)panel.classList.add("active");}
+function closeSettingsPanel(){document.querySelectorAll(".settings-panel").forEach(p=>p.classList.remove("active"));}
+function updateThemePreview(){const theme=data.theme;document.getElementById("themePreview").style.backgroundImage="url('"+themeImages[theme]+"')";document.getElementById("themeDescription").textContent=themeDescriptions[theme];}
+function changeTheme(){const selected=document.getElementById("themeSelect").value;if(!Object.prototype.hasOwnProperty.call(themeImages,selected))return;data.theme=selected;save();}
+function saveProfile(){data.profileName=document.getElementById("profileName").value.trim().slice(0,30);if(save())alert("Nama berhasil disimpan!");}
+function saveEffects(){data.sound=document.getElementById("soundToggle").checked;data.confetti=document.getElementById("confettiToggle").checked;data.sticker=document.getElementById("stickerToggle").checked;if(save())alert("Pengaturan efek berhasil disimpan!");}
+function saveTarget(){const name=document.getElementById("goalName").value.trim().slice(0,40),target=Number(document.getElementById("targetInput").value);if(!Number.isSafeInteger(target)||target<1000){alert("Minimal target tabungan adalah Rp1.000!");return;}data.goalName=name||"Tabungan Saya";data.target=target;if(save())alert("Target berhasil diperbarui!");}
+function saveDailyTarget(){const target=Number(document.getElementById("dailyTargetInput").value);if(!Number.isSafeInteger(target)||target<1000){alert("Target harian minimal Rp1.000!");return;}data.dailyTarget=target;if(save())alert("Target harian berhasil disimpan!");}
+function renderDailyTarget(){
+ const today=getTodayTotal(),target=data.dailyTarget;document.getElementById("dailyTargetInput").value=target||"";document.getElementById("todayAmount").textContent=money(today);
+ const percent=target>0?today/target*100:0;document.getElementById("dailyBar").style.width=Math.min(100,percent)+"%";
+ document.getElementById("dailyMessage").textContent=target===0?"Atur target harianmu dan mulai menabung!":today>=target?"🏆 Hebat! Target harian berhasil tercapai!":"Kurang "+money(target-today)+" untuk mencapai target hari ini.";
+}
+function deposit(){
+ const input=document.getElementById("depositInput"),amount=Number(input.value);
+ if(!Number.isSafeInteger(amount)||amount<1000){alert("Minimal setoran adalah Rp1.000!");return;}
+ if(!Number.isSafeInteger(totalMoney()+amount)){alert("Nominal terlalu besar!");return;}
+ if(data.transactions.length>=MAX_TRANSACTIONS){alert("Batas jumlah transaksi tercapai. Buat backup data terlebih dahulu.");return;}
+ const note=document.getElementById("depositNote").value.trim().slice(0,60);
+ data.transactions.push({id:"tx-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),amount,note:note||"Setoran tabungan",date:new Date().toISOString()});
+ if(!save()){data.transactions.pop();return;}
+ input.value="";document.getElementById("depositNote").value="";
+ if(data.sound)playCling();if(data.confetti)celebrate();if(data.sticker)alert("🌟 Semangat menabung!");
+}
+function playCling(){
+ try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;const audio=new AudioCtx(),oscillator=audio.createOscillator(),gain=audio.createGain();oscillator.connect(gain);gain.connect(audio.destination);oscillator.type="sine";oscillator.frequency.setValueAtTime(880,audio.currentTime);oscillator.frequency.exponentialRampToValueAtTime(1320,audio.currentTime+.12);gain.gain.setValueAtTime(.18,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.45);oscillator.start();oscillator.stop(audio.currentTime+.45);oscillator.onended=()=>audio.close().catch(()=>{});}catch(e){}
+}
+function celebrate(){const box=document.getElementById("confetti");box.innerHTML="";for(let i=0;i<65;i++){const p=document.createElement("div");p.className="piece";p.style.left=Math.random()*100+"%";p.style.background=["#27a875","#f5bd42","#ef7292","#62a9e8"][i%4];p.style.animationDelay=Math.random()*.5+"s";box.appendChild(p);}setTimeout(()=>box.innerHTML="",2500);}
+
+let calendarDate=new Date();calendarDate.setDate(1);
+function changeMonth(amount){calendarDate.setMonth(calendarDate.getMonth()+amount);renderCalendar();}
+function renderCalendar(){
+ const year=calendarDate.getFullYear(),month=calendarDate.getMonth(),firstDay=new Date(year,month,1).getDay(),days=new Date(year,month+1,0).getDate();
+ const names=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+ document.getElementById("calendarTitle").textContent=names[month]+" "+year;const box=document.getElementById("calendar");box.innerHTML="";
+ ["Min","Sen","Sel","Rab","Kam","Jum","Sab"].forEach(name=>{const el=document.createElement("div");el.className="calendar-week";el.textContent=name;box.appendChild(el);});
+ for(let i=0;i<firstDay;i++){const empty=document.createElement("div");empty.className="calendar-day empty";box.appendChild(empty);}
+ const totals=getDailyTotals(),today=dateKey(new Date());let activeDays=0;
+ for(let day=1;day<=days;day++){const key=dateKey(new Date(year,month,day)),amount=totals[key]||0,cell=document.createElement("div");cell.className="calendar-day";if(amount>0){cell.classList.add("saved");activeDays++;}if(key===today)cell.classList.add("today");const number=document.createElement("span");number.textContent=day;cell.appendChild(number);if(amount>0){const small=document.createElement("small");small.textContent="✓";cell.appendChild(small);}cell.title=amount>0?"Menabung "+money(amount):"Belum ada setoran";box.appendChild(cell);}
+ document.getElementById("calendarSummary").textContent=activeDays+" hari menabung pada bulan ini.";
+}
+const achievementList=[
+ {id:"first",emoji:"🌱",name:"Awal Perjalanan",description:"Melakukan setoran pertama",check:()=>data.transactions.length>=1},
+ {id:"five",emoji:"⭐",name:"Rajin Menabung",description:"Melakukan 5 transaksi",check:()=>data.transactions.length>=5},
+ {id:"ten",emoji:"🥉",name:"Penabung Aktif",description:"Melakukan 10 transaksi",check:()=>data.transactions.length>=10},
+ {id:"twentyfive",emoji:"🥈",name:"Konsisten",description:"Melakukan 25 transaksi",check:()=>data.transactions.length>=25},
+ {id:"fifty",emoji:"🥇",name:"Master Menabung",description:"Melakukan 50 transaksi",check:()=>data.transactions.length>=50},
+ {id:"hundred",emoji:"💎",name:"Seratus Ribu",description:"Saldo mencapai Rp100.000",check:()=>totalMoney()>=100000},
+ {id:"million",emoji:"💰",name:"Jutawan Cilik",description:"Saldo mencapai Rp1.000.000",check:()=>totalMoney()>=1000000},
+ {id:"goal",emoji:"🏆",name:"Target Tercapai",description:"Mencapai target tabungan",check:()=>totalMoney()>=data.target},
+ {id:"daily",emoji:"🔥",name:"Target Harian",description:"Mencapai target harian",check:()=>data.dailyTarget>0&&getTodayTotal()>=data.dailyTarget},
+ {id:"fiveDays",emoji:"📅",name:"Lima Hari Menabung",description:"Menabung pada 5 hari berbeda",check:()=>Object.keys(getDailyTotals()).length>=5}
+];
+function renderAchievements(){
+ const box=document.getElementById("achievements");box.innerHTML="";let unlocked=0;
+ achievementList.forEach(a=>{const active=a.check();if(active)unlocked++;const item=document.createElement("div");item.className="achievement"+(active?" unlocked":"");const emoji=document.createElement("span");emoji.className="emoji";emoji.textContent=active?a.emoji:"🔒";const name=document.createElement("b");name.textContent=a.name;const description=document.createElement("small");description.textContent=active?"Berhasil dibuka!":a.description;item.append(emoji,name,description);box.appendChild(item);});
+ document.getElementById("achievementCount").textContent=unlocked+" dari "+achievementList.length+" prestasi terbuka.";
+}
+
+/* Saldo grafik dihitung dari seluruh transaksi sebelum rentang 7 hari, lalu ditambah setoran tiap hari. */
+function renderChart(){
+ const canvas=document.getElementById("chart"),ctx=canvas.getContext("2d"),rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
+ const ratio=Math.max(1,window.devicePixelRatio||1);canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
+ const width=rect.width,height=rect.height;ctx.clearRect(0,0,width,height);
+ const start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-6);const startTime=start.getTime();
+ const daily=getDailyTotals();let running=data.transactions.reduce((sum,t)=>new Date(t.date).getTime()<startTime?sum+t.amount:sum,0);
+ const dates=[],values=[];for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const key=dateKey(d);dates.push(key);running+=daily[key]||0;values.push(running);}
+ const max=Math.max(...values,1000),padding={left:12,right:12,top:18,bottom:30},cw=width-padding.left-padding.right,ch=height-padding.top-padding.bottom;
+ ctx.strokeStyle=getComputedStyle(document.body).color;ctx.globalAlpha=.13;ctx.lineWidth=1;for(let i=0;i<4;i++){const y=padding.top+i*ch/3;ctx.beginPath();ctx.moveTo(padding.left,y);ctx.lineTo(width-padding.right,y);ctx.stroke();}ctx.globalAlpha=1;
+ const coords=values.map((v,i)=>({x:padding.left+i/6*cw,y:padding.top+ch-(v/max)*ch}));
+ ctx.beginPath();coords.forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));ctx.strokeStyle="#27a875";ctx.lineWidth=3;ctx.lineJoin="round";ctx.stroke();
+ coords.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fillStyle="#27a875";ctx.fill();});
+ const labels=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];dates.forEach((key,i)=>{const p=coords[i],day=parseKey(key).getDay();ctx.fillStyle=getComputedStyle(document.body).color;ctx.font="10px Arial";ctx.textAlign="center";ctx.fillText(labels[day],p.x,height-9);});
+}
+function renderHistory(){
+ const history=document.getElementById("history");history.innerHTML="";
+ [...data.transactions].reverse().forEach(t=>{const item=document.createElement("div");item.className="history";const top=document.createElement("div");top.className="row";const amount=document.createElement("b");amount.textContent="+"+money(t.amount);const date=document.createElement("span");date.className="label";const parsed=new Date(t.date);date.textContent=Number.isNaN(parsed.getTime())?"-":parsed.toLocaleDateString("id-ID");top.append(amount,date);const note=document.createElement("div");note.className="note";note.textContent=t.note||"Setoran tabungan";item.append(top,note);history.appendChild(item);});
+ document.getElementById("emptyHistory").style.display=data.transactions.length?"none":"block";
+}
+function render(){
+ const total=totalMoney(),percent=total/data.target*100;
+ document.getElementById("total").textContent=money(total);document.getElementById("percent").textContent=Math.floor(percent)+"%";document.getElementById("bar").style.width=Math.min(100,percent)+"%";
+ document.getElementById("progressText").textContent=percent>=100?"Target tercapai!":Math.floor(percent)+"% tercapai";
+ document.getElementById("remaining").textContent=total>=data.target?"Target tercapai!":"Kurang "+money(data.target-total);
+ document.getElementById("targetLabel").textContent=data.goalName+" - Target: "+money(data.target);document.getElementById("targetShort").textContent=money(data.target);document.getElementById("transactions").textContent=data.transactions.length+" kali";
+ document.getElementById("goalName").value=data.goalName;document.getElementById("targetInput").value=data.target;document.getElementById("profileName").value=data.profileName;
+ document.getElementById("themeSelect").value=data.theme;document.getElementById("soundToggle").checked=data.sound;document.getElementById("confettiToggle").checked=data.confetti;document.getElementById("stickerToggle").checked=data.sticker;
+ document.body.className=data.theme;document.getElementById("motivation").textContent=total>=data.target?"🏆 Selamat! Target tabunganmu sudah tercapai!":total>0?"💪 Hebat! Terus konsisten menabung!":"🌱 Mulai menabung hari ini!";
+ updateThemePreview();renderHistory();renderDailyTarget();renderCalendar();renderAchievements();renderChart();
+}
+
+function backupData(){
+ try{
+  const backup={app:"Tabungan Pelajar",version:"2.0",backupDate:new Date().toISOString(),data,walletData:walletData||null};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download="backup-tabungan-pelajar.json";document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  document.getElementById("backupStatus").textContent="Backup berhasil dibuat!";
+ }catch(e){alert("Gagal membuat backup.");console.error(e);}
+}
+function restoreData(){
+ const file=document.getElementById("restoreFile").files[0];if(!file){alert("Pilih file backup terlebih dahulu!");return;}
+ if(file.size>5*1024*1024){alert("Ukuran file backup terlalu besar.");return;}
+ const reader=new FileReader();
+ reader.onload=function(event){
+  try{
+   const backup=JSON.parse(event.target.result),restored=backup&&backup.data;
+   if(!backup||backup.app!=="Tabungan Pelajar"||!restored||!Array.isArray(restored.transactions))throw new Error("Format tidak sesuai");
+   if(!Number.isSafeInteger(Number(restored.target))||Number(restored.target)<1000)throw new Error("Target tidak valid");
+   if(!confirm("Restore akan mengganti data tabungan saat ini dengan data backup. Lanjutkan?"))return;
+   const next=normalizeData(restored);
+   if(next.transactions.length!==restored.transactions.length) {
+    if(!confirm("Ada transaksi backup yang tidak valid dan akan dilewati. Tetap lanjutkan?"))return;
+   }
+   const previous=data;data=next;
+   if(!save()){data=previous;render();return;}
+   if(backup.walletData && typeof normalizeWalletData==="function"){
+    try{walletData=normalizeWalletData(backup.walletData);localStorage.setItem(WALLET_KEY,JSON.stringify(walletData));walletRender();}catch(walletError){console.warn("Bagian backup dompet dilewati:",walletError);}
+   }
+   document.getElementById("backupStatus").textContent="Restore berhasil!";
+   document.getElementById("restoreFile").value="";
+   alert("Data berhasil dipulihkan!");
+  }catch(e){alert("File backup tidak valid atau rusak.");console.error(e);}
+ };
+ reader.onerror=()=>alert("File tidak dapat dibaca. Coba pilih ulang.");
+ reader.readAsText(file);
+}
+async function shareData(){
+ const summary="TABUNGAN PELAJAR V2.0\nNama: "+(data.profileName||"Pengguna")+"\nTujuan: "+data.goalName+"\nTotal: "+money(totalMoney())+"\nTarget: "+money(data.target)+"\nTarget Harian: "+money(data.dailyTarget)+"\nTransaksi: "+data.transactions.length;
+ if(navigator.share){try{await navigator.share({title:"Tabungan Pelajar",text:summary});return;}catch(e){if(e.name==="AbortError")return;}}
+ document.getElementById("shareText").value=summary;document.getElementById("shareStatus").textContent="";document.getElementById("shareModal").style.di
